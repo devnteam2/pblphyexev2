@@ -4,7 +4,7 @@ import { InteractiveLabId } from './lessonBridges';
 
 export type HubLabId = InteractiveLabId | 'rigid-body';
 
-export type LabCategory = 'flagship' | 'pre-camp-1' | 'camp-1-2';
+export type LabCategory = 'flagship' | 'pre-camp-1' | 'camp-1-2' | 'camp-2-tpho';
 
 export type LabDomain =
   | 'mechanics'
@@ -12,7 +12,8 @@ export type LabDomain =
   | 'electricity-magnetism'
   | 'optics'
   | 'waves-sound'
-  | 'olympiad-calculus';
+  | 'olympiad-calculus'
+  | 'camp2-tpho';
 
 export interface LabDomainMeta {
   id: LabDomain;
@@ -77,6 +78,15 @@ export const LAB_DOMAINS: LabDomainMeta[] = [
     descriptionTh: 'อนุพันธ์ ปริพันธ์ หลุมศักย์ เวกเตอร์ จรวด จานหมุนคอริโอลิส เคปเลอร์ และเรโซแนนซ์',
     badgeClass:
       'bg-stone-100 dark:bg-stone-900 text-stone-800 dark:text-stone-300 border-stone-300 dark:border-stone-700',
+  },
+  {
+    id: 'camp2-tpho',
+    titleTh: 'ค่าย 2 → TPhO ระดับชาติ',
+    shortLabelTh: 'ค่าย 2 & TPhO',
+    subtitleEn: 'Camp 2 & National TPhO Labs',
+    descriptionTh: 'ลากรานเจียนจุดแยกกิ่ง วิธีประจุภาพ โพลีโทรปิก C<0 เกรตติงเลี้ยวเบน มิงกอฟสกี และแล็บแห้ง Least-Squares',
+    badgeClass:
+      'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border-rose-300/80 dark:border-rose-800',
   },
 ];
 
@@ -663,6 +673,93 @@ export const PHYSICS_LAB_CATALOG: LabCatalogItem[] = [
       track: 'camp-1-2',
       topicId: 'shm-differential-eq',
       slug: 'damped-driven-resonance',
+    },
+  },
+  // =========================================================================
+  // 7. CAMP 2 → TPhO NATIONAL LABS (6)
+  // =========================================================================
+  {
+    id: 'tpho-lagrangian-lab',
+    category: 'camp-2-tpho',
+    domain: 'camp2-tpho',
+    titleTh: 'แล็บลากรานเจียนลูกปัดบนห่วงหมุน & จุดแยกกิ่ง (Morin Ch. 6)',
+    subtitleTh: 'ปรับ ω/ωc ดูศักย์ประสิทธิผล V_eff(θ) แตกหลุมสมดุล (Pitchfork Bifurcation) และความถี่สั่นเล็ก Ω',
+    quickTipTh: 'ลาก ω/ωc ข้ามค่า 1.00 เพื่อดูหลุมเดียวที่ θ=0 พลิกเป็นยอดเขาไม่เสถียรแล้วแตกออกเป็น 2 หลุมสมดุลที่ ±θ₀!',
+    keywords: 'lagrangian euler-lagrange bead rotating hoop bifurcation morin ลากรานเจียน ห่วงหมุน',
+    relatedLesson: {
+      track: 'camp-2-tpho',
+      topicId: 'tpho-analytical-mechanics',
+      slug: 'tpho-lagrangian-noether',
+    },
+  },
+  {
+    id: 'tpho-image-charge-lab',
+    category: 'camp-2-tpho',
+    domain: 'camp2-tpho',
+    titleTh: 'แล็บวิธีประจุภาพ & ความหนาแน่นประจุเหนี่ยวนำ σ(ρ) (Griffiths 3.2)',
+    subtitleTh: 'ปรับระยะสูง d และประจุ q เหนือระนาบตัวนำต่อลงดิน ดูเส้นสนามตั้งฉาก แรงดูด และพลังงานครึ่งอวกาศ',
+    quickTipTh: 'ลองลดระยะ d เข้าใกล้ระนาบตัวนำ ดูยอดกราฟประจุเหนี่ยวนำ σ(0) พุ่งแหลมขึ้นแบบ 1/d²!',
+    keywords: 'method of images griffiths electrostatics conductor surface charge ประจุภาพ ตัวนำ',
+    relatedLesson: {
+      track: 'camp-2-tpho',
+      topicId: 'tpho-electromagnetism',
+      slug: 'tpho-electrostatics-images-dielectrics',
+    },
+  },
+  {
+    id: 'tpho-polytropic-pv-lab',
+    category: 'camp-2-tpho',
+    domain: 'camp2-tpho',
+    titleTh: 'แล็บกระบวนการโพลีโทรปิก PVⁿ = const & ความจุความร้อนติดลบ (Blundell)',
+    subtitleTh: 'ปรับเลขชี้กำลัง n เทียบเส้นอุณหภูมิคงที่และอะเดียแบติก สำรวจโซน 1 < n < γ ที่ C_n < 0',
+    quickTipTh: 'กดปุ่ม "n=1.3 (C<0!)" จะเห็นแก๊สดูดความร้อน (Q>0) แต่พลังงานภายใน ΔU กลับลดลง (อุณหภูมิเย็นลง)!',
+    keywords: 'polytropic thermodynamics blundell heat capacity adiabatic pv โพลีโทรปิก อุณหพลศาสตร์',
+    relatedLesson: {
+      track: 'camp-2-tpho',
+      topicId: 'tpho-thermodynamics-statmech',
+      slug: 'tpho-thermo-laws-polytropic-cycles',
+    },
+  },
+  {
+    id: 'tpho-diffraction-lab',
+    category: 'camp-2-tpho',
+    domain: 'camp2-tpho',
+    titleTh: 'แล็บเกรตติงเลี้ยวเบน N สลิต & แถบสว่างหาย (Missing Orders)',
+    subtitleTh: 'ปรับจำนวนร่อง N และอัตราส่วน d/a ดูซองเลี้ยวเบนสลิตเดี่ยวตัดแถบแทรกสอดและกำลังแยกชัด R=mN',
+    quickTipTh: 'ปรับ d/a เป็น 3 หรือ 4 แล้วดูแถบสว่างลำดับ m = ±d/a ถูกซองเลี้ยวเบนสีส้มหักล้างหายไปทันที!',
+    keywords: 'diffraction grating missing orders fraunhofer resolving power rayleigh เกรตติง เลี้ยวเบน',
+    relatedLesson: {
+      track: 'camp-2-tpho',
+      topicId: 'tpho-wave-optics',
+      slug: 'tpho-diffraction-grating-polarization',
+    },
+  },
+  {
+    id: 'tpho-relativity-lab',
+    category: 'camp-2-tpho',
+    domain: 'camp2-tpho',
+    titleTh: 'แล็บแผนภาพมิงกอฟสกี & ดอปเพลอร์สัมพัทธภาพ (Morin Ch. 11–13)',
+    subtitleTh: 'ปรับความเร็ว β = v/c ดูแกน ct′ และ x′ บีบเข้าหากรวยแสง คำนวณ γ, Rapidity และกระจกเคลื่อนที่',
+    quickTipTh: 'กดปุ่ม 0.6c ดูตัวประกอบกระจกเคลื่อนที่ (1+β)/(1-β) = 4.00× และเส้นพร้อมกัน x′ ที่เอียงขึ้น!',
+    keywords: 'relativity minkowski lorentz doppler rapidity morin สัมพัทธภาพ มิงกอฟสกี ลอเรนตซ์',
+    relatedLesson: {
+      track: 'camp-2-tpho',
+      topicId: 'tpho-relativity-quantum',
+      slug: 'tpho-lorentz-minkowski-doppler',
+    },
+  },
+  {
+    id: 'tpho-linear-regression-lab',
+    category: 'camp-2-tpho',
+    domain: 'camp2-tpho',
+    titleTh: 'แล็บแห้ง TPhO: Linearization & Least-Squares Error Calculator',
+    subtitleTh: 'จำลองชุดข้อมูลลูกตุ้มกายภาพ T²d–d² และวงจร RC ln(V)–t คำนวณ m ± σ_m, c ± σ_c และค่า g/τ สดๆ',
+    quickTipTh: 'ลองปรับ Noise จาก 1% เป็น 6% ดู Error Bars ขยายตัวและสังเกตผลต่อ σ_m และ σ_g!',
+    keywords: 'tpho experimental lab linearization least squares error uncertainty แล็บแห้ง ความคลาดเคลื่อน',
+    relatedLesson: {
+      track: 'camp-2-tpho',
+      topicId: 'tpho-experimental-exam-craft',
+      slug: 'tpho-experimental-data-uncertainty',
     },
   },
 ];

@@ -40,7 +40,13 @@ export type InteractiveLabId =
   | 'electric-capacitor'
   | 'rc-circuit-box'
   | 'magnetic-wire'
-  | 'optics-ray-tracer';
+  | 'optics-ray-tracer'
+  | 'tpho-lagrangian-lab'
+  | 'tpho-image-charge-lab'
+  | 'tpho-polytropic-pv-lab'
+  | 'tpho-diffraction-lab'
+  | 'tpho-relativity-lab'
+  | 'tpho-linear-regression-lab';
 
 export interface ConceptBridge {
   levelTag: string;
@@ -792,6 +798,298 @@ export const LESSON_BRIDGES: Record<string, ConceptBridge> = {
       answerTh: '$\\phi = 90^\\circ$ ($\\pi/2$): ทำให้แรงขับมีเฟสตรงกับ **ความเร็ว** $\\dot{x}(t)$ เป๊ะ กำลังงานเฉลี่ย $\\overline{F\\dot{x}}$ จึงไหลเข้าสู่ระบบได้สูงสุด!',
     },
   },
+
+  // =========================================================================
+  // TRACK 3: CAMP 2 → TPhO NATIONAL OLYMPIAD BRIDGES (16 LESSONS)
+  // =========================================================================
+  'tpho-lagrangian-noether': {
+    levelTag: 'กฎนิวตัน F=ma → สมการออยเลอร์–ลากรานจ์ & ทฤษฎีบทโนเธอร์ (Morin Ch. 6)',
+    basicLabelTh: 'การแตกเวกเตอร์แรงปฏิกิริยาและข้อจำกัด',
+    basicFormulaLatex: '\\sum \\vec{F} = m\\vec{a}',
+    advancedLabelTh: 'หลักการแอกชันคงที่และสมการออยเลอร์–ลากรานจ์',
+    advancedFormulaLatex: 'L = T - V, \\qquad \\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial \\dot{q}_i}\\right) - \\frac{\\partial L}{\\partial q_i} = 0',
+    whyItBreaksTh:
+      'เมื่อลิ่มเลื่อนได้ ห่วงหมุน หรือมีวัตถุกลิ้งหลายชิ้น แรงตั้งฉาก $N$ และแรงเสียดทานสถิตเปลี่ยนทิศตลอดเวลา ทำให้ตั้งสมการนิวตันผิดพลาดได้ง่ายมาก',
+    howItEvolvesTh:
+      'เขียนสเกลาร์พลังงาน $L = T - V$ ในพิกัดอิสระ $q_i$ เพียงตัวเดียว แรงข้อจำกัดที่ไม่ทำงานจะหายไปหมดโดยอัตโนมัติ และพิกัดวงจร ($\\partial L/\\partial q_i = 0$) จะเผยปริมาณอนุรักษ์ทันทีตามทฤษฎีบทโนเธอร์!',
+    everydayAnalogyTh:
+      'เหมือนจีพีเอสที่เลือกเส้นทางประหยัดพลังงานที่สุดโดยไม่ต้องคำนวณแรงดันล้อกับพื้นถนนทีละจุด!',
+    interactiveLabId: 'tpho-lagrangian-lab',
+    quickRecall: {
+      questionTh: 'ลูกปัดบนห่วงที่ถูกมอเตอร์หมุนด้วย $\\omega$ คงที่ พลังงานกลรวม $T+V$ อนุรักษ์หรือไม่ แล้วอะไรที่อนุรักษ์?',
+      answerTh: '$T+V$ **ไม่อนุรักษ์** เพราะมอเตอร์ภายนอกทำงานใส่ระบบ แต่เนื่องจาก $\\partial L/\\partial t = 0$ สิ่งที่อนุรักษ์คือ **แฮมิลโทเนียน** $H = \\frac{1}{2}mR^2\\dot{\\theta}^2 + V_{\\text{eff}}(\\theta)$!',
+    },
+  },
+  'tpho-small-oscillations-matrix': {
+    levelTag: 'ตัวสั่น 2 ตัวสมมาตร → เมทริกซ์โหมดปกติ & เทนเซอร์ความเฉื่อย 3D (Morin Ch. 6.7 & 9)',
+    basicLabelTh: 'ความถี่สั่นเดี่ยวและแกนหมุนคงที่',
+    basicFormulaLatex: '\\omega = \\sqrt{\\frac{k}{m}}, \\qquad L = I\\omega',
+    advancedLabelTh: 'สมการค่าลักษณะเฉพาะและสมการออยเลอร์ 3 มิติ',
+    advancedFormulaLatex: '\\det(\\mathbf{V} - \\omega^2\\mathbf{T}) = 0, \\qquad I_1\\dot{\\omega}_1 - (I_2 - I_3)\\omega_2\\omega_3 = \\tau_1',
+    whyItBreaksTh:
+      'ในระบบไม่สมมาตร (เช่น ลูกตุ้มคู่หรือรถเข็นติดลูกตุ้ม) เดาพิกัด $x_1 \\pm x_2$ ไม่ได้ และในการหมุน 3 มิติ $\\vec{L}$ ไม่ได้ชี้ทิศเดียวกับ $\\vec{\\omega}$!',
+    howItEvolvesTh:
+      'กระจาย $T$ และ $V$ เป็นรูปกำลังสองแล้วแก้ $\\det(\\mathbf{V} - \\omega^2\\mathbf{T}) = 0$ เพื่อหาความถี่ทุกโหมดพร้อมกัน ส่วนวัตถุ 3 มิติใช้แกนมุขสำคัญและสมการออยเลอร์อธิบายการพลิกตัวแบบจานิเบคอฟ!',
+    everydayAnalogyTh:
+      'ลองโยนไม้แบดมินตันหรือโทรศัพท์ให้หมุนรอบแกนกลาง — มันจะพลิกกลางอากาศเองเสมอเพราะความไม่เสถียรของแกนกลาง $I_1 < I_2 < I_3$!',
+    interactiveLabId: 'coupled-oscillators',
+    quickRecall: {
+      questionTh: 'เมื่อวัตถุ 3 มิติหมุนอิสระโดยไม่มีทอร์กภายนอก การหมุนรอบแกนมุขสำคัญแกนใดที่ไม่เสถียร?',
+      answerTh: 'แกนที่มีโมเมนต์ความเฉื่อยอยู่ **ตรงกลาง** ($I_2$ โดย $I_1 < I_2 < I_3$) เพราะความคลาดเคลื่อนเล็กน้อยจะขยายตัวแบบเอกซ์โพเนนเชียล!',
+    },
+  },
+  'tpho-continuum-elasticity-fluids': {
+    levelTag: 'แบร์นูลลีอุดมคติ → ความตึงผิว ยัง–ลาปลาซ & การไหลหนืดปัวซีย์',
+    basicLabelTh: 'ของไหลไร้ความหนืดและเชือกยืดหยุ่นอย่างง่าย',
+    basicFormulaLatex: 'P + \\frac{1}{2}\\rho v^2 + \\rho gh = \\text{const}',
+    advancedLabelTh: 'ความดันยัง–ลาปลาซและกฎปัวซีย์ในท่อกลม',
+    advancedFormulaLatex: '\\Delta P = \\gamma\\left(\\frac{1}{R_1} + \\frac{1}{R_2}\\right), \\qquad Q = \\frac{\\pi R^4 \\Delta P}{8\\eta L}',
+    whyItBreaksTh:
+      'ในท่อแคบหรือฟองสบู่ขนาดเล็ก แรงหนืดระหว่างชั้นของไหลและพลังงานผิวมีขนาดใหญ่กว่าพจน์จลน์ $\\frac{1}{2}\\rho v^2$ ทำให้แบร์นูลลีใช้ไม่ได้!',
+    howItEvolvesTh:
+      'ตั้งสมดุลแรงเฉือนบนทรงกระบอกของไหลรัศมี $r$ จนได้โปรไฟล์ความเร็วพาราโบลาและ $Q \\propto R^4$ ส่วนผิวโค้งใช้หลักงานเสมือน $P\\,dV = \\gamma\\,dA$!',
+    everydayAnalogyTh:
+      'หลอดดูดชานมไข่มุกที่กว้างกว่าหลอดกาแฟแค่ 2 เท่า ยอมให้น้ำไหลผ่านได้ง่ายกว่าถึง $2^4 = 16$ เท่าภายใต้แรงดูดเท่ากัน!',
+    interactiveLabId: 'fluid-buoyancy-lab',
+    quickRecall: {
+      questionTh: 'ทำไมฟองสบู่ในอากาศจึงมีความดันเกิน $\\Delta P = \\frac{4\\gamma}{R}$ แต่ฟองอากาศใต้น้ำมีเพียง $\\frac{2\\gamma}{R}$?',
+      answerTh: 'เพราะฟองสบู่ในอากาศมี **2 ผิว** (ผิวด้านในและผิวด้านนอกสัมผัสอากาศทั้งคู่) ส่วนฟองอากาศใต้น้ำมีเพียง **1 ผิว** ระหว่างอากาศกับน้ำ!',
+    },
+  },
+  'tpho-electrostatics-images-dielectrics': {
+    levelTag: 'กฎคูลอมบ์จุดประจุ → วิธีประจุภาพ ความดันไฟฟ้าสถิต & ไดอิเล็กทริก (Griffiths Ch. 2–4)',
+    basicLabelTh: 'สนามของจุดประจุในสุญญากาศ',
+    basicFormulaLatex: 'E = \\frac{kq}{r^2}, \\qquad C = \\kappa C_0',
+    advancedLabelTh: 'ประจุภาพทรงกลม ความดันตัวนำ และแรงดูดไดอิเล็กทริก',
+    advancedFormulaLatex: 'q\' = -\\frac{R}{a}q, \\; b = \\frac{R^2}{a}, \\quad P_{\\text{elec}} = \\frac{\\sigma^2}{2\\varepsilon_0}, \\quad F\\big|_V = +\\frac{1}{2}V^2\\frac{dC}{dx}',
+    whyItBreaksTh:
+      'เมื่อวางจุดประจุใกล้ตัวนำ ประจุอิสระบนผิวตัวนำจะวิ่งมาออไม่สม่ำเสมอจนไม่สามารถอินทิเกรตคูลอมบ์ตรงๆ ได้ และในไดอิเล็กทริกยังมีประจุผูกพันซ่อนอยู่',
+    howItEvolvesTh:
+      'ใช้ทฤษฎีบทความเป็นหนึ่งเดียววาง "ประจุภาพ" เพื่อแทนประจุเหนี่ยวนำทั้งหมดบนตัวนำในพริบตา และใช้เวกเตอร์ $\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P}$ แยกประจุอิสระออกจากประจุผูกพัน!',
+    everydayAnalogyTh:
+      'กระจกเงาไฟฟ้า: แผ่นโลหะต่อลงดินสะท้อนประจุ $+q$ เป็นเงาเสมือน $-q$ ที่อยู่ลึกเข้าไปเท่ากันเป๊ะ!',
+    interactiveLabId: 'tpho-image-charge-lab',
+    quickRecall: {
+      questionTh: 'พลังงานไฟฟ้าสถิตของประจุ $q$ ที่สูงระยะ $d$ เหนือระนาบตัวนำต่อลงดิน ทำไมจึงเป็น $-\\frac{q^2}{16\\pi\\varepsilon_0 d}$ (ครึ่งหนึ่งของคู่ประจุอิสระ)?',
+      answerTh: 'เพราะในตัวนำ ($z < 0$) สนามไฟฟ้าเป็นศูนย์ พลังงาน $\\int \\frac{1}{2}\\varepsilon_0 E^2 dV$ จึงมีอยู่แค่ในครึ่งอวกาศด้านบน $z > 0$ เท่านั้น!',
+    },
+  },
+  'tpho-magnetostatics-faraday-circuits': {
+    levelTag: 'แรงลอเรนตซ์พื้นฐาน → ดริฟต์ E×B การอนุรักษ์ฟลักซ์ & อิมพีแดนซ์เชิงซ้อน (Griffiths Ch. 5 & 7)',
+    basicLabelTh: 'วงกลมไซโคลตรอนและแรงเคลื่อนไฟฟ้า BLv',
+    basicFormulaLatex: 'R = \\frac{mv}{qB}, \\qquad \\mathcal{E} = BLv',
+    advancedLabelTh: 'กรอบดริฟต์ E×B มวลแม่เหล็กประสิทธิผล และฟลักซ์ตัวนำยิ่งยวด',
+    advancedFormulaLatex: '\\vec{v}_d = \\frac{\\vec{E}\\times\\vec{B}}{B^2}, \\qquad \\Phi_{\\text{ext}} + LI = \\text{const} \\; (R=0)',
+    whyItBreaksTh:
+      'เมื่อมีทั้งสนาม $\\vec{E}$ และ $\\vec{B}$ พร้อมกัน หรือรางตัวนำต่อกับตัวเก็บประจุ/ตัวเหนี่ยวนำ สมการอนุพันธ์จะพัวพันหลายแกนและกระแสไม่ได้เป็น $BLv/R$ อีกต่อไป',
+    howItEvolvesTh:
+      'กระโดดเข้าสู่กรอบดริฟต์ $\\vec{v}_d = (\\vec{E}\\times\\vec{B})/B^2$ เพื่อลบสนามไฟฟ้าทิ้งทันที และใช้การอนุรักษ์ฟลักซ์ในวงจรไร้ความต้านทานเพื่อแก้แรงแม่เหล็กในบรรทัดเดียว!',
+    everydayAnalogyTh:
+      'เหมือนดูจุดไฟบนขอบล้อจักรยานที่กำลังวิ่ง — ถ้าวิ่งตามจักรยานด้วยความเร็ว $v_d$ จุดนั้นจะแค่หมุนเป็นวงกลมธรรมดา!',
+    interactiveLabId: 'faraday-em-wave-lab',
+    quickRecall: {
+      questionTh: 'แท่งตัวนำมวล $m$ ยาว $L$ ไถลลงรางลื่นไร้ความต้านทานที่ต่อ **ตัวเก็บประจุ $C$** ในสนาม $B$ แท่งจะมีความเร็วปลายคงที่หรือมีความเร่งคงที่?',
+      answerTh: 'มีความเร่ง **คงที่** $a = \\frac{mg\\sin\\theta}{m + B^2L^2C}$ เพราะกระแส $I = BLCa$ แปรผันตามความเร่ง ทำให้ตัวเก็บประจุทำตัวเสมือนเพิ่มมวลเฉื่อยให้แท่ง!',
+    },
+  },
+  'tpho-maxwell-poynting-emwaves': {
+    levelTag: 'กฎไฟฟ้า–แม่เหล็กแยกส่วน → สมการแมกซ์เวลล์ เวกเตอร์พอยน์ติง & ความดันรังสี (Griffiths Ch. 8–9)',
+    basicLabelTh: 'กำลังไฟฟ้า P = VI และความเข้มคลื่น',
+    basicFormulaLatex: 'P = VI = I^2R, \\qquad c = f\\lambda',
+    advancedLabelTh: 'กฎแอมแปร์–แมกซ์เวลล์ เวกเตอร์พอยน์ติง และความดันรังสี',
+    advancedFormulaLatex: '\\vec{\\nabla}\\times\\vec{B} = \\mu_0\\vec{J} + \\mu_0\\varepsilon_0\\frac{\\partial\\vec{E}}{\\partial t}, \\quad \\vec{S} = \\frac{\\vec{E}\\times\\vec{B}}{\\mu_0}, \\quad P_{\\text{rad}} = \\frac{2I}{c}',
+    whyItBreaksTh:
+      'กฎแอมแปร์เดิมพังทันทีเมื่อเจอช่องว่างตัวเก็บประจุที่กำลังชาร์จ และไม่ได้อธิบายว่าพลังงาน $I^2R$ เดินทางผ่านอวกาศจากแบตเตอรี่มายังโหลดได้อย่างไร',
+    howItEvolvesTh:
+      'กระแสกระจัด $\\varepsilon_0 d\\Phi_E/dt$ ปิดวงจรสมการแมกซ์เวลล์จนกำเนิดคลื่นแสงความเร็ว $1/\\sqrt{\\mu_0\\varepsilon_0}$ และเวกเตอร์พอยน์ติง $\\vec{S}$ พิสูจน์ว่าพลังงานไหลผ่านสนามในฉนวนรอบสายไฟ!',
+    everydayAnalogyTh:
+      'สายโคแอกเชียลทำหน้าที่เหมือนท่อรางนำทางที่บังคับให้สนามแม่เหล็กไฟฟ้าพาพลังงานวิ่งอยู่ในช่องฉนวนระหว่างแกนในกับปลอกนอก!',
+    interactiveLabId: 'magnet-field',
+    quickRecall: {
+      questionTh: 'พลังงานความร้อน $I^2R$ ที่เกิดในลวดตัวต้านทานทรงกระบอก ไหลเข้าสู่เนื้อลวดในทิศทางใดตามเวกเตอร์พอยน์ติง?',
+      answerTh: 'ไหล **พุ่งตั้งฉากจากอากาศรอบนอกเข้าสู่ผิวข้างของลวด** ($\\vec{S} \\propto -\\hat{r}$) โดยฟลักซ์รวมเข้าผิวข้างเท่ากับ $VI = I^2R$ พอดี!',
+    },
+  },
+  'tpho-thermo-laws-polytropic-cycles': {
+    levelTag: '4 กระบวนการพื้นฐาน → โพลีโทรปิก PVⁿ = const & แก๊สจริงแวนเดอร์วาลส์ (Blundell Ch. 11–14)',
+    basicLabelTh: 'ความจุความร้อนคงที่ $C_V, C_P$',
+    basicFormulaLatex: 'PV = \\nu RT, \\qquad PV^\\gamma = \\text{const}',
+    advancedLabelTh: 'ความจุความร้อนโพลีโทรปิกและจุดสลับทิศความร้อน',
+    advancedFormulaLatex: 'C_n = C_V + \\frac{R}{1 - n}, \\qquad \\left.\\frac{dP}{dV}\\right|_{\\delta Q=0} = -\\gamma\\frac{P}{V}',
+    whyItBreaksTh:
+      'โจทย์ TPhO มักให้เส้นโค้ง $PV^n = K$ หรือเส้นตรงความชันลบ ซึ่งแก๊สอาจเปลี่ยนจากดูดความร้อนเป็นคายความร้อนกลางทาง หรือมี $C_n < 0$!',
+    howItEvolvesTh:
+      'ใช้ดิฟเฟอเรนเชียล $\\delta Q = C_V dT + P\\,dV$ ร่วมกับสูตรโพลีโทรปิก $C_n = C_V + \\frac{R}{1-n}$ และหาจุดสัมผัสเส้นอะเดียแบติกเพื่อแยก $Q_{\\text{in}}$ ออกจาก $Q_{\\text{out}}$ อย่างแม่นยำ!',
+    everydayAnalogyTh:
+      'ในช่วง $1 < n < \\gamma$ แก๊สเหมือนคนที่รับเงินเพิ่มแต่ใช้จ่ายหนักกว่าที่รับมา เงินเก็บ (อุณหภูมิ) จึงลดลงแม้มีรายรับเข้า ($Q>0, \\Delta T < 0$)!',
+    interactiveLabId: 'tpho-polytropic-pv-lab',
+    quickRecall: {
+      questionTh: 'ในช่วงค่า $n$ ใดของกระบวนการโพลีโทรปิก $PV^n = \\text{const}$ ที่แก๊สอุดมคติมีความจุความร้อนโมลาร์ **ติดลบ** ($C_n < 0$)?',
+      answerTh: 'ช่วง $1 < n < \\gamma$ (เส้นโค้งชันกว่า Isotherm แต่ลาดกว่า Adiabat) เพราะเมื่อขยายตัว แก๊สดูดความร้อนเข้าแต่ทำงานออกไปมากกว่าจนอุณหภูมิลดลง!',
+    },
+  },
+  'tpho-entropy-potentials-clausius': {
+    levelTag: 'ประสิทธิภาพคาร์โนต์ → เอนโทรปี ความสัมพันธ์แมกซ์เวลล์ & คลอเซียส–คลาเปย์รอง (Blundell Ch. 16 & 28)',
+    basicLabelTh: 'ขีดจำกัดคาร์โนต์สำหรับแหล่งความร้อนอนันต์',
+    basicFormulaLatex: '\\eta_C = 1 - \\frac{T_C}{T_H}',
+    advancedLabelTh: 'ศักย์อุณหพลศาสตร์ แมกซ์เวลล์ และสมการเปลี่ยนวัฏภาค',
+    advancedFormulaLatex: '\\Delta S \\ge 0, \\quad \\left(\\frac{\\partial S}{\\partial V}\\right)_T = \\left(\\frac{\\partial P}{\\partial T}\\right)_V, \\quad \\frac{dP}{dT} = \\frac{L}{T\\Delta V}',
+    whyItBreaksTh:
+      'เมื่อแหล่งความร้อนมีขนาดจำกัด (อุณหภูมิเปลี่ยนขณะดึงความร้อน) หรือเกิดการเปลี่ยนวัฏภาคระหว่างของเหลว–ไอ สูตรคาร์โนต์ธรรมดาใช้ตรงๆ ไม่ได้',
+    howItEvolvesTh:
+      'ใช้เอนโทรปี $\\Delta S_{\\text{total}} = 0$ เพื่อหางานสูงสุด $W_{\\max} = C(\\sqrt{T_1}-\\sqrt{T_2})^2$ และใช้ความเท่ากันของพลังงานอิสระกิบส์ $g_1 = g_2$ สร้างสมการคลอเซียส–คลาเปย์รอง!',
+    everydayAnalogyTh:
+      'หม้ออัดความดันเพิ่มความดัน $P$ เหนือน้ำ ทำให้ต้องไต่ขึ้นไปตามเส้นคลอเซียส–คลาเปย์รองจนจุดเดือดพุ่งเกิน $120^\\circ\\text{C}$ อาหารจึงสุกเร็วขึ้นมาก!',
+    interactiveLabId: 'ideal-gas-lab',
+    quickRecall: {
+      questionTh: 'เมื่อใช้เครื่องยนต์ผันกลับได้สกัดงานสูงสุดระหว่างแท่งโลหะเหมือนกัน 2 แท่งที่อุณหภูมิ $T_1, T_2$ อุณหภูมิสุดท้าย $T_f$ คือค่าเฉลี่ยเลขคณิตหรือเรขาคณิต?',
+      answerTh: 'ค่าเฉลี่ย **เรขาคณิต** $T_f = \\sqrt{T_1 T_2}$ ซึ่งต่ำกว่าค่าเฉลี่ยเลขคณิต เพราะส่วนต่างพลังงานถูกดึงออกมาเป็นงานกล $W_{\\max} = C(\\sqrt{T_1}-\\sqrt{T_2})^2$!',
+    },
+  },
+  'tpho-boltzmann-radiation-transport': {
+    levelTag: 'ทฤษฎีจลน์พื้นฐาน → ปัจจัยโบลต์ซมันน์ การรั่วไหล Effusion & แก๊สโฟตอน (Blundell Ch. 4–10, 23)',
+    basicLabelTh: 'พลังงานจลน์เฉลี่ย $\\frac{3}{2}k_BT$ และกฎสเตฟาน',
+    basicFormulaLatex: 'v_{\\text{rms}} = \\sqrt{\\frac{3k_BT}{m}}, \\qquad j = \\sigma T^4',
+    advancedLabelTh: 'ฟลักซ์ Effusion และอุณหพลศาสตร์แก๊สโฟตอน',
+    advancedFormulaLatex: '\\Phi = \\frac{1}{4}n\\bar{v}, \\quad \\langle E_k \\rangle_{\\text{effuse}} = 2k_BT, \\quad u = aT^4 \\implies VT^3 = \\text{const}',
+    whyItBreaksTh:
+      'โมเลกุลไม่ได้วิ่งเท่ากันทุกตัวและไม่ได้มีโอกาสพุ่งออกทางรูเข็มเท่ากัน ทำให้ค่าเฉลี่ยพลังงานของลำแก๊สที่รั่วไหลไม่เท่ากับในกล่อง!',
+    howItEvolvesTh:
+      'ใช้การแจกแจงแมกซ์เวลล์–โบลต์ซมันน์ถ่วงน้ำหนักด้วยความเร็ว $v$ (ได้ $2k_BT$) และใช้ความสัมพันธ์แมกซ์เวลล์กับความดันรังสี $P = u/3$ พิสูจน์ $u \\propto T^4$ และ $VT^3 = \\text{const}$!',
+    everydayAnalogyTh:
+      'ถ้านักวิ่งที่เร็วกว่ามีโอกาสวิ่งมาถึงประตูทางออกมากกว่าคนที่ช้า ความเร็วเฉลี่ยของกลุ่มคนที่วิ่งพ้นประตูออกไปย่อมสูงกว่าค่าเฉลี่ยในห้อง (และทำให้ห้องเย็นลงเหมือนเป่าซุป)!',
+    interactiveLabId: 'heat-flow',
+    quickRecall: {
+      questionTh: 'ในกระบวนการขยายตัวแบบอะเดียแบติกของแก๊สโฟตอน (เช่น เอกภพขยายตัว) ความสัมพันธ์ระหว่างปริมาตร $V$ กับอุณหภูมิ $T$ เป็นอย่างไร?',
+      answerTh: '$VT^3 = \\text{const}$ (หรือ $T \\propto V^{-1/3} \\propto 1/L$) ซึ่งมาจาก $P = u/3$ และ $u = aT^4$ ทำให้ $S = \\frac{4}{3}aVT^3 = \\text{const}$!',
+    },
+  },
+  'tpho-interference-thinfilm-interferometers': {
+    levelTag: 'สลิตคู่พื้นฐาน → เฟสเซอร์เชิงซ้อน $N$ แหล่ง วงแหวนนิวตัน & ไมเคิลสัน',
+    basicLabelTh: 'ผลต่างระยะทางสลิตคู่ 2 ช่อง',
+    basicFormulaLatex: 'd\\sin\\theta = m\\lambda',
+    advancedLabelTh: 'ความเข้ม $N$ สลิต, ฟิล์มบาง และไมเคิลสันอินเทอร์เฟอโรมิเตอร์',
+    advancedFormulaLatex: 'I = I_0\\frac{\\sin^2(N\\delta/2)}{\\sin^2(\\delta/2)}, \\quad 2n_ft\\cos\\theta_t = m\\lambda, \\quad \\Delta m = \\frac{2(n-1)L}{\\lambda}',
+    whyItBreaksTh:
+      'เมื่อแสงสะท้อนหลายผิวหรือผ่านตัวกลางดัชนีหักเหต่างกัน การนับเฉพาะระยะทางจริงจะผิดทันทีเพราะความยาวคลื่นหดลงเป็น $\\lambda/n$ และมีการกลับเฟส $\\pi$ ที่รอยต่อ $n_1 < n_2$',
+    howItEvolvesTh:
+      'ใช้ความยาวเส้นทางเชิงแสง $\\text{OPL} = nL$ คู่กับอนุกรมเรขาคณิตเชิงซ้อน $\\sum e^{ij\\delta}$ เพื่อแก้ได้ตั้งแต่สลิตคู่ วงแหวนนิวตัน ไปจนถึงฟาบรี–เปโรต์!',
+    everydayAnalogyTh:
+      'คราบน้ำมันบางๆ บนผิวน้ำที่ส่องประกายสีรุ้งคือเครื่องวัดความหนาระดับนาโนเมตรที่ธรรมชาติสร้างจากการแทรกสอดของแสง!',
+    interactiveLabId: 'wave-interference',
+    quickRecall: {
+      questionTh: 'หากเติมของเหลวดัชนี $n_f = 1.6$ ลงในวงแหวนนิวตันระหว่างเลนส์ ($n_g=1.5$) กับแผ่นกระจกล่าง ($n_p=1.7$) จุดศูนย์กลางจะมืดหรือสว่าง?',
+      answerTh: '**จุดสว่าง!** เพราะเกิดการกลับเฟส $\\pi$ ที่รอยต่อทั้งสองผิว ($1.5 < 1.6$ และ $1.6 < 1.7$) เฟสสะท้อนจึงหักล้างกันเหลือ $0$!',
+    },
+  },
+  'tpho-diffraction-grating-polarization': {
+    levelTag: 'การแทรกสอดอุดมคติ → ซองเลี้ยวเบน Missing Orders กำลังแยกชัด & เฟรสเนล',
+    basicLabelTh: 'สมการเกรตติงอย่างง่าย',
+    basicFormulaLatex: 'd\\sin\\theta = m\\lambda',
+    advancedLabelTh: 'ซองเลี้ยวเบนสลิตเดี่ยว กำลังแยกชัดเกรตติง และเกณฑ์เรย์ลีห์',
+    advancedFormulaLatex: 'I = I_{\\max}\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2\\left(\\frac{\\sin N\\alpha}{N\\sin\\alpha}\\right)^2, \\quad R = \\frac{\\lambda}{\\Delta\\lambda} = mN',
+    whyItBreaksTh:
+      'สลิตจริงมีความกว้าง $a > 0$ ทำให้ความเข้มแถบสว่างไม่เท่ากันและบางลำดับหายไปสนิท (Missing Orders) อีกทั้งช่องเปิดจำกัดยังจำกัดความคมชัดของกล้องโทรทรรศน์ด้วยเกณฑ์เรย์ลีห์',
+    howItEvolvesTh:
+      'คูณฟังก์ชันแทรกสอด $N$ สลิตเข้ากับซองเลี้ยวเบน $(\\sin\\beta/\\beta)^2$ เพื่อทำนายแถบสว่างหายทุกตำแหน่ง และคำนวณกำลังแยกชัด $R = mN$ ได้ทันที!',
+    everydayAnalogyTh:
+      'ผิวด้านหลังแผ่น CD/DVD คือเกรตติงเลี้ยวเบนที่มีร่องนับหมื่นเส้น จึงแยกแสงขาวออกเป็นสเปกตรัมสีคมชัดมาก!',
+    interactiveLabId: 'tpho-diffraction-lab',
+    quickRecall: {
+      questionTh: 'เกรตติงที่มี $d = 4\\,\\mu\\text{m}$ และความกว้างร่อง $a = 1\\,\\mu\\text{m}$ จะเกิดแถบสว่างหาย (Missing Orders) ที่ลำดับใดบ้าง?',
+      answerTh: 'ที่ $m = \\pm 4, \\pm 8, \\dots$ (พหุคูณของ $d/a = 4$) เพราะตกตรงกับแถบมืดของการเลี้ยวเบนสลิตเดี่ยวพอดี!',
+    },
+  },
+  'tpho-lorentz-minkowski-doppler': {
+    levelTag: 'การแปลงกาลิเลโอ → การแปลงลอเรนตซ์ แผนภาพมิงกอฟสกี & แรพิดิตี (Morin Ch. 11)',
+    basicLabelTh: 'การบวกความเร็วคลาสสิกและเวลาสัมบูรณ์',
+    basicFormulaLatex: 'x\' = x - vt, \\qquad t\' = t',
+    advancedLabelTh: 'การแปลงลอเรนตซ์ อินแวเรียนต์ และดอปเพลอร์สัมพัทธภาพ',
+    advancedFormulaLatex: 'x\' = \\gamma(x - vt), \\; ct\' = \\gamma(ct - \\beta x), \\quad f_{\\text{obs}} = \\frac{f_0}{\\gamma(1 - \\beta\\cos\\theta)}',
+    whyItBreaksTh:
+      'เมื่ออัตราเร็วใกล้ $c$ การบวกความเร็ว $u+v$ ทะลุ $c$ และความพร้อมกันพังทลาย นาฬิกาด้านหลังนำหน้าด้านหน้าอยู่ $vL_0/c^2$!',
+    howItEvolvesTh:
+      'แทนที่ระยะทางและเวลาที่แยกจากกันด้วยอินแวเรียนต์กาลอวกาศ $(\\Delta s)^2 = c^2\\Delta t^2 - \\Delta x^2$ และใช้แผนภาพมิงกอฟสกีหรือแรพิดิตี $\\phi = \\operatorname{artanh}\\beta$ เพื่อบวกความเร็วเหมือนการบวกเลขธรรมดา!',
+    everydayAnalogyTh:
+      'แกน $ct\'$ และ $x\'$ ในแผนภาพมิงกอฟสกีบีบเข้าหากรวยแสง $45^\\circ$ เหมือนขากรรไกรที่งับเข้าหากันเมื่อความเร็วเข้าใกล้แสง!',
+    interactiveLabId: 'tpho-relativity-lab',
+    quickRecall: {
+      questionTh: 'ในปรากฏการณ์ดอปเพลอร์สัมพัทธภาพ หากแหล่งกำเนิดแสงวิ่ง **ตั้งฉาก** ($\\theta = 90^\\circ$) กับแนวสายตา ความถี่แสงจะเปลี่ยนหรือไม่?',
+      answerTh: 'เปลี่ยน! ความถี่จะ **ลดลง** เป็น $f_{\\text{obs}} = f_0/\\gamma$ (Transverse Doppler Redshift) ซึ่งเป็นผลบริสุทธิ์ของการยืดเวลา!',
+    },
+  },
+  'tpho-four-vectors-collisions': {
+    levelTag: 'อนุรักษ์ $mv$ คลาสสิก → โฟร์เวกเตอร์ $P^\\mu$ & พลังงานขีดเริ่ม (Morin Ch. 12–13)',
+    basicLabelTh: 'พลังงานจลน์และโมเมนตัมนิวตัน',
+    basicFormulaLatex: 'E_k = \\frac{1}{2}mv^2, \\qquad \\vec{p} = m\\vec{v}',
+    advancedLabelTh: 'อินแวเรียนต์โฟร์โมเมนตัมพลังงาน–มวล',
+    advancedFormulaLatex: 'P^\\mu = (E/c, \\vec{p}), \\qquad P^2 = \\left(\\frac{E}{c}\\right)^2 - p^2 = m^2 c^2',
+    whyItBreaksTh:
+      'ที่พลังงานสูง มวลนิ่งไม่ได้อนุรักษ์แต่เปลี่ยนเป็นพลังงานและอนุภาคใหม่ได้ และการแตกมุมตรีโกณมิติในการชน 2 มิติจะยุ่งเหยิงมหาศาล',
+    howItEvolvesTh:
+      'ใช้อินแวเรียนต์ $P^2 = m^2c^2$: ย้ายอนุภาคที่ไม่ทราบมุมไว้ข้างเดียวแล้วยกกำลังสอง (วิธีพิสูจน์คอมป์ตัน 3 บรรทัด) หรือเทียบ $(P_{\\text{tot}})^2$ ระหว่างกรอบ Lab กับกรอบ CM เพื่อหาพลังงานขีดเริ่มทันที!',
+    everydayAnalogyTh:
+      'โฟร์เวกเตอร์เหมือนความยาวไม้บรรทัดในกาลอวกาศ 4 มิติ — ไม่ว่าผู้สังเกตจะเอียงกรอบ (วิ่งเร็วแค่ไหน) ความยาวกำลังสอง $E^2 - p^2c^2 = m^2c^4$ ไม่เคยเปลี่ยน!',
+    interactiveLabId: 'tpho-relativity-lab',
+    quickRecall: {
+      questionTh: 'ทำไมการยิงโปรตอนชนโปรตอนเป้านิ่งเพื่อสร้างคู่ $p\\bar{p}$ (มวลเพิ่ม $2m$) จึงต้องใช้พลังงานจลน์ถึง $6mc^2$ แทนที่จะเป็น $2mc^2$?',
+      answerTh: 'เพราะต้องอนุรักษ์โมเมนตัมไปข้างหน้า พลังงานส่วนใหญ่จึงต้องกลายเป็นพลังงานจลน์ของกลุ่มอนุภาคทั้ง 4 ตัวที่พุ่งต่อไปพร้อมกันหลังชน!',
+    },
+  },
+  'tpho-quantum-bohr-wavefunctions': {
+    levelTag: 'คลื่น–อนุภาคคลาสสิก → เดอบรอยล์ บอร์มวลลดทอน ไฮเซนแบร์ก & บ่อศักย์ควอนตัม',
+    basicLabelTh: 'พลังงานโฟตอนและอะตอมไฮโดรเจนนิ่ง',
+    basicFormulaLatex: 'E = hf, \\qquad E_n = -\\frac{13.6\\,\\text{eV}}{n^2}',
+    advancedLabelTh: 'มวลลดทอน ไฮเซนแบร์ก และสมการชเรอดิงเงอร์ 1 มิติ',
+    advancedFormulaLatex: 'E_n = -\\frac{Z^2}{n^2}\\left(\\frac{\\mu}{m_e}\\right)13.6\\,\\text{eV}, \\quad \\Delta x\\Delta p \\ge \\frac{\\hbar}{2}, \\quad E_n^{\\text{well}} = \\frac{n^2 h^2}{8mL^2}',
+    whyItBreaksTh:
+      'เมื่อมวลของอนุภาคทั้งสองใกล้เคียงกัน (เช่น โพซิโทรเนียม) นิวเคลียสไม่ได้อยู่นิ่ง และในระดับอะตอม อิเล็กตรอนไม่ยุบตัวลงสู่นิวเคลียสเพราะหลักความไม่แน่นอน',
+    howItEvolvesTh:
+      'แทน $m_e \\to \\mu$ ในแบบจำลองบอร์ และใช้ $\\Delta x\\Delta p \\sim \\hbar$ เพื่อประเมินขนาดและพลังงานสถานะพื้นของระบบควอนตัมใดๆ ได้โดยไม่ต้องแก้ PDE!',
+    everydayAnalogyTh:
+      'คลื่นสสารในบ่อศักย์เหมือนสายกีตาร์ที่ขึงปลายทั้งสองข้าง — สั่นได้เฉพาะความถี่คลื่นนิ่งที่เป็นจำนวนเต็มของครึ่งความยาวคลื่น พลังงานจึงขาดเป็นชั้นๆ!',
+    interactiveLabId: 'potential-well',
+    quickRecall: {
+      questionTh: 'พลังงานยึดเหนี่ยวสถานะพื้นของอะตอมโพซิโทรเนียม ($e^- + e^+$) มีค่าเท่าใดเทียบกับไฮโดรเจน ($-13.6\\,\\text{eV}$)?',
+      answerTh: '$-6.8\\,\\text{eV}$ (ครึ่งหนึ่งของไฮโดรเจน) เพราะมวลลดทอนคือ $\\mu = \\frac{m_e \\cdot m_e}{m_e + m_e} = \\frac{1}{2}m_e$!',
+    },
+  },
+  'tpho-exam-blueprint-tonson': {
+    levelTag: 'การทำโจทย์ปรนัย → ยุทธศาสตร์ข้อสอบอัตนัยหลายชั้น TPhO 30:20 (Morin Ch. 1)',
+    basicLabelTh: 'การแทนเลขหาคำตอบตัวเดียว',
+    basicFormulaLatex: '\\text{Answer} = \\text{Number}',
+    advancedLabelTh: 'การตรวจมิติ ลิมิตสุดโต่ง และกฎสเกลลิง (Scaling)',
+    advancedFormulaLatex: '[\\text{LHS}] = [\\text{RHS}], \\qquad \\lim_{m/M \\to 0} f(m,M), \\qquad R(t) \\propto (Et^2/\\rho_0)^{1/5}',
+    whyItBreaksTh:
+      'ในห้องสอบ TPhO 4 ชั่วโมง ไม่มีช้อยส์ให้เดา และข้อย่อย (ข)–(ค) มักต่อยอดจาก (ก) หากพีชคณิตพลาดตั้งแต่ต้นโดยไม่ตรวจลิมิต คะแนนอาจหายเป็นลูกโซ่!',
+    howItEvolvesTh:
+      'ใช้เช็กลิสต์ 3 ขั้นของ Morin บทที่ 1 (มิติ → ลิมิตสุดโต่ง → สมมาตร) ทุกครั้งก่อนขึ้นข้อย่อยใหม่ และใช้สัญลักษณ์สมมติเชื่อมข้อย่อยเพื่อเก็บ Partial Credit เต็มระบบ!',
+    everydayAnalogyTh:
+      'การตรวจลิมิตเหมือนการเช็กเข็มทิศก่อนเดินป่าต่อ — ใช้เวลาแค่ 20 วินาทีแต่ป้องกันไม่ให้เดินหลงทางไปอีก 2 ชั่วโมง!',
+    interactiveLabId: 'tpho-linear-regression-lab',
+    quickRecall: {
+      questionTh: 'ตามธรรมนูญ TPhO พ.ศ. 2568 สัดส่วนคะแนนภาคทฤษฎีต่อภาคปฏิบัติเป็นเท่าใด และภาคทฤษฎีมีกี่ข้อ?',
+      answerTh: 'สัดส่วน **30 : 20** (ทฤษฎี 4 ชั่วโมง **3 ข้ออัตนัยหลายชั้น** 30 คะแนน : ปฏิบัติ 4 ชั่วโมง 1–2 การทดลอง 20 คะแนน)!',
+    },
+  },
+  'tpho-experimental-data-uncertainty': {
+    levelTag: 'กราฟเส้นโค้งธรรมดา → การแปลงเส้นตรง Linearization & Least-Squares Error Bars (TPhO ภาคปฏิบัติ)',
+    basicLabelTh: 'หาความชันจากจุด 2 จุด',
+    basicFormulaLatex: 'm = \\frac{y_2 - y_1}{x_2 - x_1}',
+    advancedLabelTh: 'ถดถอยเชิงเส้น ความคลาดเคลื่อนความชัน และอนุพันธ์ย่อย',
+    advancedFormulaLatex: '\\sigma_m = \\frac{s_y}{\\sqrt{\\sum(x_i - \\bar{x})^2}}, \\qquad \\sigma_f = \\sqrt{\\left(\\frac{\\partial f}{\\partial x}\\sigma_x\\right)^2 + \\left(\\frac{\\partial f}{\\partial y}\\sigma_y\\right)^2}',
+    whyItBreaksTh:
+      'การเลือกแค่ 2 จุดทิ้งข้อมูลทั้งหมดที่อุตส่าห์วัดมา และไม่สามารถบอกค่าความคลาดเคลื่อน $\\sigma_m$ ที่กรรมการภาคปฏิบัติ TPhO ตรวจให้คะแนนได้',
+    howItEvolvesTh:
+      'แปลงสมการฟิสิกส์เป็นเส้นตรง $Y = mX + c$ (เช่น $T^2d$ vs $d^2$ หรือ Log–Log) ฟิตเส้นตรงผ่านข้อมูลทั้งหมด หา $\\sigma_m, \\sigma_c$ แล้วปัดเลขนัยสำคัญให้ตรงตำแหน่งทศนิยมกันเป๊ะ!',
+    everydayAnalogyTh:
+      'เส้นตรง Best-Fit ที่ผ่านจุดศูนย์กลางมวล $(\\bar{x}, \\bar{y})$ เปรียบเหมือนการหาสมดุลไม้บรรทัดที่เกลี่ยแรงดึงจากข้อมูลทุกจุดให้เท่ากัน!',
+    interactiveLabId: 'tpho-linear-regression-lab',
+    quickRecall: {
+      questionTh: 'หากคำนวณค่า $g = 9.8147\\,\\text{m/s}^2$ และ $\\sigma_g = 0.063\\,\\text{m/s}^2$ ต้องรายงานผลตามมาตรฐาน TPhO อย่างไร?',
+      answerTh: 'รายงานเป็น **$g = 9.81 \\pm 0.06\\,\\text{m/s}^2$** (ปัด $\\sigma_g$ เหลือ 1 เลขนัยสำคัญ แล้วปัดค่ากลางให้ทศนิยมตรงกันเป๊ะ)!',
+    },
+  },
 };
 
 export function getBridgeForLesson(slug: string, topicId: TopicId): ConceptBridge {
@@ -812,6 +1110,12 @@ export function getBridgeForLesson(slug: string, topicId: TopicId): ConceptBridg
     'rotation-dynamics': 'moment-of-inertia-calculus-rolling',
     'non-inertial-central-force': 'central-force-effective-potential-kepler',
     'shm-differential-eq': 'shm-odes-and-energy-method',
+    'tpho-analytical-mechanics': 'tpho-lagrangian-noether',
+    'tpho-electromagnetism': 'tpho-electrostatics-images-dielectrics',
+    'tpho-thermodynamics-statmech': 'tpho-thermo-laws-polytropic-cycles',
+    'tpho-wave-optics': 'tpho-interference-thinfilm-interferometers',
+    'tpho-relativity-quantum': 'tpho-lorentz-minkowski-doppler',
+    'tpho-experimental-exam-craft': 'tpho-exam-blueprint-tonson',
   };
   return LESSON_BRIDGES[fallbackByTopic[topicId]] ?? LESSON_BRIDGES['single-variable-calculus-physics'];
 }

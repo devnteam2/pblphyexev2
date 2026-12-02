@@ -8,6 +8,12 @@ import { ENERGY_TOPIC } from './chapters/energy';
 import { ROTATION_TOPIC } from './chapters/rotation';
 import { NON_INERTIAL_CENTRAL_FORCE_TOPIC } from './chapters/nonInertialCentralForce';
 import { OSCILLATIONS_TOPIC } from './chapters/oscillations';
+import { TPHO_MECHANICS_TOPIC } from './chapters/tphoMechanics';
+import { TPHO_EM_TOPIC } from './chapters/tphoElectromagnetism';
+import { TPHO_THERMO_TOPIC } from './chapters/tphoThermo';
+import { TPHO_WAVE_OPTICS_TOPIC } from './chapters/tphoWaveOptics';
+import { TPHO_RELATIVITY_QUANTUM_TOPIC } from './chapters/tphoRelativityQuantum';
+import { TPHO_EXAM_CRAFT_TOPIC } from './chapters/tphoExamCraft';
 
 export const CURRICULUM_TOPICS: Topic[] = [
   ...PRE_CAMP1_TOPICS,
@@ -623,4 +629,10 @@ $$\\sigma_f = \\sqrt{ \\left(\\frac{\\partial f}{\\partial x_1} \\sigma_{x_1}\\r
   ROTATION_TOPIC,
   NON_INERTIAL_CENTRAL_FORCE_TOPIC,
   OSCILLATIONS_TOPIC,
+  TPHO_MECHANICS_TOPIC,
+  TPHO_EM_TOPIC,
+  TPHO_THERMO_TOPIC,
+  TPHO_WAVE_OPTICS_TOPIC,
+  TPHO_RELATIVITY_QUANTUM_TOPIC,
+  TPHO_EXAM_CRAFT_TOPIC,
 ];

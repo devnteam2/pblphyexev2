@@ -2,9 +2,11 @@
 import { POSNProblem } from '@/types/problem';
 import { PRE_CAMP1_PROBLEMS } from './preCamp1ProblemsData';
 import { KK_PROBLEMS } from './kkProblemsData';
+import { TPHO_PROBLEMS } from './tphoProblemsData';
 
 export const POSN_PROBLEMS: POSNProblem[] = [
   ...PRE_CAMP1_PROBLEMS,
+  ...TPHO_PROBLEMS,
   {
     id: 'prob-math-taylor-1',
     code: 'POSN-C1-2565-M02',

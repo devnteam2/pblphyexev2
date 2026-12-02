@@ -98,7 +98,12 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           id: `lesson-${lesson.id}`,
           title: lesson.titleTh,
           subtitle: `${topic.titleTh} • ${lesson.summaryTh}`,
-          badge: topic.track === 'pre-camp-1' ? 'Pre-Camp 1' : 'Camp 1–2',
+          badge:
+            topic.track === 'pre-camp-1'
+              ? 'Pre-Camp 1'
+              : topic.track === 'camp-1-2'
+                ? 'Camp 1–2'
+                : 'Camp 2 → TPhO',
           searchText: `${topic.titleTh} ${topic.subtitleTh} ${lesson.titleTh} ${lesson.summaryTh}`.toLowerCase(),
           track: topic.track,
           topicId: topic.id,

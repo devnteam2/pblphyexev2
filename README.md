@@ -15,31 +15,27 @@ OpenPOSN bridges standard Thai high school physics and Olympiad-level first-prin
 
 ---
 
-## Dual-Track Curriculum
+## Tri-Track Curriculum (v2)
 
-**Total Platform Coverage:** 12 Chapters • 36 Lessons • 45 Step-by-Step Derivations • 33 Scaffolded Problems • 13 Interactive Physics Labs
+**Total Platform Coverage:** 19 Chapters • 54 Lessons • 60+ Step-by-Step Derivations • 61 Scaffolded Problems • 46 Interactive Physics Labs
 
 ### Track 1: Pre-Camp 1 Entrance (`pre-camp-1`)
-Covers all **28 official POSN Camp 1 Entrance Exam syllabus items** using intuitive visual physics and algebra:
-- **4 Chapters • 14 Lessons • 14 Derivations • 14 Entrance Problems**
-  1. **Mechanics (`pre-mechanics`)**: SI unit conversions, Newton's laws, static vs kinetic friction wedges, independent-axis projectile kinematics, momentum & mechanical energy conservation, circular motion & static torque equilibrium.
-  2. **Fluids & Thermodynamics (`pre-fluids-thermo`)**: Hydrostatics & Bernoulli's equation, steady-state thermal conduction & linear expansion, ideal gas kinetic theory, equipartition theorem, and the 1st Law of Thermodynamics.
-  3. **Electricity & Magnetism (`pre-em`)**: Electrostatics, parallel-plate capacitors & field energy density, DC circuits & $R$-$C$ limits ($t = 0^+$, $t \to \infty$), magnetic fields from wires & circular arcs, Faraday–Lenz induction, inductors, and Maxwell waves.
-  4. **Geometrical Optics (`pre-optics`)**: Reflection & spherical mirrors, Snell's law, total internal reflection & Brewster's angle, thin lenses, and combined multi-element mirror–lens optical systems.
-- **9 Interactive SVG Labs (`src/components/interactive/PreCampVisualLabs.tsx`):** `incline-wedge`, `projectile-collision`, `circular-equilibrium`, `bernoulli-pipe`, `temperature-box`, `electric-capacitor`, `rc-circuit-box`, `magnetic-wire`, and `optics-ray-tracer` — each paired with exam observations & shortcuts.
+Covers all **28 official POSN Camp 1 Entrance Exam syllabus items** + Waves/Sound using intuitive visual physics and algebra:
+- **5 Chapters • 16 Lessons** (`pre-mechanics`, `pre-fluids-thermo`, `pre-em`, `pre-optics`, `pre-waves`)
 
 ### Track 2: Camp 1 -> Camp 2 Calculus Mechanics (`camp-1-2`)
 Full calculus-based Olympiad mechanics modeled after POSN Camp 1–2 curricula and Kleppner & Kolenkow (*An Introduction to Mechanics*):
-- **8 Chapters • 22 Lessons • 31 Derivations • 19 Olympiad Problems**
-  1. Mathematical Tools & Vector Calculus (`math-tools`)
-  2. Kinematics in Polar & Curvilinear Coordinates (`kinematics-calculus`)
-  3. Newton's Laws, Constraints & Capstan Friction (`newton-constraints`)
-  4. Linear Momentum, Collisions & Variable Mass Rockets (`momentum-variable-mass`)
-  5. 3D Work–Energy Theorem, Potential Wells & Reduced Mass (`work-energy-potentials`)
-  6. Rigid Body Rotation, Moment of Inertia & Euler/Gyroscope Dynamics (`rotation-dynamics`)
-  7. Non-Inertial Frames, Coriolis Forces & Central Force Orbits (`non-inertial-central-force`)
-  8. Simple Harmonic, Damped & Coupled Oscillations (`shm-differential-eq`)
-- **4 Interactive Calculus Micro-Labs** (`derivative-slope`, `integral-work`, `potential-well`, `shm-resonance`) plus the **Interactive Rigid Body Rotation Simulation Lab** (`src/components/simulation/RigidBodySimulationView.tsx`).
+- **8 Chapters • 22 Lessons** (`math-tools`, `kinematics-calculus`, `newton-constraints`, `momentum-variable-mass`, `work-energy-potentials`, `rotation-dynamics`, `non-inertial-central-force`, `shm-differential-eq`)
+
+### Track 3: Camp 2 -> TPhO National Olympiad (`camp-2-tpho`)
+Rigorous national Olympiad preparation modeled after **POSN Camp 2 Final Exams**, **TPhO (Thailand Physics Olympiad — 2568 Constitution 30:20 format)**, and the **Tonsonphysics** past exam archive, referencing **David Morin**, **Kleppner & Kolenkow**, **John Taylor**, **David Griffiths**, **Edward Purcell**, **Blundell & Blundell**, **POSN Official Textbooks**, and **Cahn & Nadgorny**:
+- **6 Chapters • 16 Lessons • 26 Scaffolded TPhO Problems • 6 Dedicated TPhO Labs**
+  1. Analytical Mechanics, Small Oscillations Matrix, 3D Euler Equations & Continuum (`tpho-analytical-mechanics`)
+  2. Vector Electrodynamics, Method of Images, Dielectrics, Faraday, RLC & Maxwell/Poynting (`tpho-electromagnetism`)
+  3. Advanced Thermodynamics, Polytropic Processes, Entropy, Clausius–Clapeyron & Statistical Mechanics (`tpho-thermodynamics-statmech`)
+  4. Physical & Wave Optics: Phasors, Thin Films, Interferometers, Diffraction Gratings & Fresnel (`tpho-wave-optics`)
+  5. Special Relativity, Minkowski 4-Vectors, Relativistic Collisions & Quantum Physics (`tpho-relativity-quantum`)
+  6. TPhO Exam Blueprint (Tonsonphysics / 2568 Format) & Experimental Linearization / Least-Squares Lab Analysis (`tpho-experimental-exam-craft`)
 
 ---
 
