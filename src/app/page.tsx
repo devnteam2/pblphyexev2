@@ -6,6 +6,7 @@ import { CURRICULUM_TOPICS } from '@/data/curriculumData';
 import { LESSON_BRIDGES } from '@/data/lessonBridges';
 import { HubLabId, PHYSICS_LAB_CATALOG } from '@/data/labCatalog';
 import { POSN_PROBLEMS } from '@/data/problemsData';
+import { TEXTBOOK_DIAGRAM_IDS } from '@/components/textbook/TextbookFigureRegistry';
 import { CurriculumTrack, TopicId } from '@/types/curriculum';
 import { Navbar } from '@/components/layout/Navbar';
 import { MobileNav } from '@/components/layout/MobileNav';
@@ -504,13 +505,18 @@ export default function Home() {
                     </h1>
 
                     <p className="text-xs sm:text-sm text-[var(--ink-secondary)] font-serif leading-relaxed">
-                      เรียนฟิสิกส์จากหลักการจริงตั้งแต่สอบเข้าค่าย 1 จนถึง{' '}
+                      เรียนฟิสิกส์สไตล์ตำรา สอวน. ตั้งแต่{' '}
+                      <strong className="text-[var(--ink-primary)]">พื้นฐานจลนศาสตร์ 1 มิติ</strong>{' '}
+                      จนถึง{' '}
                       <strong className="text-[var(--ink-primary)]">ค่าย 2 &amp; TPhO ระดับชาติ</strong>{' '}
-                      พร้อม{' '}
+                      ครบทั้งพิสูจน์เรขาคณิต–แคลคูลัส พร้อม{' '}
+                      <strong className="text-[var(--ink-primary)]">
+                        {TEXTBOOK_DIAGRAM_IDS.length} ภาพประกอบและกราฟ
+                      </strong>{' '}
+                      และ{' '}
                       <strong className="text-[var(--ink-primary)]">
                         {PHYSICS_LAB_CATALOG.length} แล็บจำลองโต้ตอบ
-                      </strong>{' '}
-                      ให้กดทดลองเล่นเข้าใจทันทีทุกบท
+                      </strong>
                     </p>
                   </div>
 
@@ -529,10 +535,10 @@ export default function Home() {
                         <Flame className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                         <div className="min-w-0">
                           <span className="text-xs sm:text-sm block truncate">
-                            สอบเข้าค่าย 1 • 5 บท
+                            พื้นฐาน → สอบเข้าค่าย 1 • 5 บท
                           </span>
                           <span className="text-[10px] font-mono text-[var(--ink-tertiary)] block truncate">
-                            28 หัวข้อ ไม่ต้องใช้แคลฯ
+                            จลนศาสตร์ 1D → 28 หัวข้อ สอวน.
                           </span>
                         </div>
                       </button>
@@ -580,10 +586,10 @@ export default function Home() {
 
                     <p className="text-[11px] sm:text-xs text-[var(--ink-secondary)] px-1">
                       {activeTrack === 'pre-camp-1'
-                        ? 'เส้นทางแนะนำสำหรับผู้เริ่มต้น: กลศาสตร์ ของไหล ความร้อน แก๊ส ไฟฟ้า แม่เหล็ก แสง และคลื่น'
+                        ? 'เริ่มจากพื้นฐานจลนศาสตร์ 1 มิติ กราฟ x-t/v-t และ SUVAT (เรขาคณิต + แคลคูลัส) ต่อไปยังกลศาสตร์ ของไหล ความร้อน–อะเดียแบติก ไฟฟ้า–แม่เหล็ก แสง และคลื่น'
                         : activeTrack === 'camp-1-2'
-                          ? 'เส้นทางเข้มข้นระดับค่าย 1→2: เวกเตอร์เชิงขั้ว รอกแคปสแตน จรวด จานหมุน เคปเลอร์ และเรโซแนนซ์'
-                          : 'เส้นทางระดับชาติ ค่าย 2 → TPhO: ลากรานเจียน แม่เหล็กไฟฟ้าแมกซ์เวลล์ อุณหพลศาสตร์-สถิติ แสงเชิงคลื่น สัมพัทธภาพ 4-Vector ควอนตัม และภาคปฏิบัติ TPhO'}
+                          ? 'เส้นทางเข้มข้นระดับค่าย 1→2: พิสูจน์เชิงเรขาคณิตและแคลคูลัส เวกเตอร์เชิงขั้ว รอกแคปสแตน จรวด จานหมุน เคปเลอร์ และเรโซแนนซ์'
+                          : 'เส้นทางระดับชาติ ค่าย 2 → TPhO: ลากรานเจียน แม่เหล็กไฟฟ้าแมกซ์เวลล์ อะเดียแบติก–อุณหพลศาสตร์ แสงเชิงคลื่น สัมพัทธภาพ 4-Vector ควอนตัม และภาคปฏิบัติ TPhO'}
                     </p>
                   </div>
 

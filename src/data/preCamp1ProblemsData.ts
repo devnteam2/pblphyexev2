@@ -3,6 +3,84 @@ import { POSNProblem } from '@/types/problem';
 
 export const PRE_CAMP1_PROBLEMS: POSNProblem[] = [
   {
+    id: 'prob-pre-kinematics-graph-1',
+    code: 'PRE-C1-K00',
+    sourceExam: 'พื้นฐานจลนศาสตร์ & แนวข้อสอบ สอวน. ค่าย 1 (Physics Meerkat Style)',
+    topicId: 'pre-mechanics',
+    difficulty: 'PreCamp1_Entrance',
+    titleTh: 'รถไฟเร่ง–แล่นคงที่–เบรก: หาเวลาเดินทางสั้นที่สุดด้วยเรขาคณิตกราฟ v-t',
+    statementTh:
+      'รถไฟวิ่งระหว่างสองสถานีที่ห่างกันระยะทาง $L$ โดยเริ่มออกตัวจากหยุดนิ่งด้วยความเร่งสูงสุดคงตัว $a_1$ จากนั้นสามารถแล่นด้วยความเร็วสูงสุดไม่เกิน $v_{\\max}$ แล้วเบรกด้วยความหน่วงสูงสุดคงตัว $a_2$ จนหยุดนิ่งพอดีที่สถานีปลายทาง (สมมติ $L$ ยาวพอให้เร่งถึง $v_{\\max}$ ได้) จงใช้เรขาคณิตพื้นที่สี่เหลี่ยมคางหมูบนกราฟ $v$-$t$ พิสูจน์หาเวลาเดินทางสั้นที่สุด $T_{\\min}$ ในรูปของ $L, v_{\\max}, a_1, a_2$',
+    statementLatex: '\\Delta x = L, \\quad a_{\\text{accel}} = a_1, \\quad a_{\\text{brake}} = -a_2, \\quad v \\le v_{\\max}',
+    hints: [
+      {
+        tier: 1,
+        type: 'physical_model',
+        titleTh: 'Hint 1: วาดกราฟความเร็ว-เวลา v(t) เป็นรูปสี่เหลี่ยมคางหมู',
+        contentTh:
+          'เพื่อให้เวลาสั้นที่สุด รถไฟต้องเร่งเต็มที่จนแตะ $v_{\\max}$ (ใช้เวลา $t_1 = v_{\\max}/a_1$) แล่นคงที่ด้วย $v_{\\max}$ แล้วเบรกเต็มที่ (ใช้เวลา $t_3 = v_{\\max}/a_2$)',
+        latexSnippets: ['t_1 = \\frac{v_{\\max}}{a_1}, \\qquad t_3 = \\frac{v_{\\max}}{a_2}'],
+      },
+      {
+        tier: 2,
+        type: 'governing_equations',
+        titleTh: 'Hint 2: เขียนพื้นที่ใต้กราฟคางหมูเท่ากับระยะทาง L',
+        contentTh:
+          'ฐานล่างของสี่เหลี่ยมคางหมูคือเวลารวม $T$ ส่วนฐานบน (ช่วงวิ่งคงที่) คือ $T - t_1 - t_3$ และความสูงคือ $v_{\\max}$',
+        latexSnippets: ['L = \\frac{1}{2}\\left[T + (T - t_1 - t_3)\\right] v_{\\max}'],
+      },
+      {
+        tier: 3,
+        type: 'mathematical_trick',
+        titleTh: 'Hint 3: แก้สมการหา T โดยตรงในบรรทัดเดียว!',
+        contentTh:
+          'หารด้วย $v_{\\max}$ แล้วแทน $t_1 + t_3 = v_{\\max}\\left(\\frac{1}{a_1} + \\frac{1}{a_2}\\right)$ จะได้ $T_{\\min}$ ทันที!',
+        latexSnippets: ['T_{\\min} = \\frac{L}{v_{\\max}} + \\frac{v_{\\max}}{2}\\left(\\frac{1}{a_1} + \\frac{1}{a_2}\\right)'],
+      },
+    ],
+    fullSolution: {
+      approachOverviewTh:
+        'แปลงโจทย์ 3 ช่วงเป็นรูปสี่เหลี่ยมคางหมูเพียงรูปเดียวบนกราฟ v-t แล้วแก้หาฐานล่าง T จากพื้นที่ = L (เร็วกว่าตั้ง SUVAT 3 ช่วงมาก!)',
+      coordinateSystemSetupTh: 'แกนตั้งเป็นความเร็ว v(t), แกนนอนเป็นเวลา t ∈ [0, T]',
+      steps: [
+        {
+          stepNumber: 1,
+          stepTitleTh: 'หาเวลาช่วงเร่ง ($t_1$) และช่วงเบรก ($t_3$) จากความชันกราฟ $v$-$t$',
+          latexMath: 't_1 = \\frac{v_{\\max}}{a_1}, \\qquad t_3 = \\frac{v_{\\max}}{a_2} \\implies t_1 + t_3 = v_{\\max}\\left(\\frac{1}{a_1} + \\frac{1}{a_2}\\right)',
+          explanationTh: 'ความชันขาขึ้นคือ $a_1$ และความชันขาลงคือ $-a_2$',
+        },
+        {
+          stepNumber: 2,
+          stepTitleTh: 'ตั้งสมการพื้นที่สี่เหลี่ยมคางหมูเท่ากับระยะทางรวม $L$',
+          latexMath: 'L = \\frac{1}{2}\\left(\\text{ฐานล่าง} + \\text{ฐานบน}\\right)\\times \\text{สูง} = \\frac{1}{2}\\left(T + (T - t_1 - t_3)\\right)v_{\\max} = \\left(T - \\frac{t_1 + t_3}{2}\\right)v_{\\max}',
+          explanationTh: 'พื้นที่คางหมูครอบคลุมทั้ง 3 ช่วงการเคลื่อนที่ในสมการเดียว!',
+        },
+        {
+          stepNumber: 3,
+          stepTitleTh: 'จัดรูปหาเวลาเดินทางสั้นที่สุด $T_{\\min}$',
+          latexMath: 'T_{\\min} = \\frac{L}{v_{\\max}} + \\frac{t_1 + t_3}{2} = \\frac{L}{v_{\\max}} + \\frac{v_{\\max}}{2}\\left(\\frac{1}{a_1} + \\frac{1}{a_2}\\right)',
+          explanationTh: 'สังเกตพจน์แรก $L/v_{\\max}$ คือเวลาถ้าวิ่งด้วยความเร็วสูงสุดตลอดทาง ส่วนพจน์หลังคือ "เวลาที่เสียไป" จากการต้องเร่งและเบรก!',
+        },
+      ],
+      finalAnswerLatex: 'T_{\\min} = \\frac{L}{v_{\\max}} + \\frac{v_{\\max}}{2}\\left(\\frac{1}{a_1} + \\frac{1}{a_2}\\right)',
+      examTrapWarningTh:
+        'อย่าลืมเช็กเงื่อนไขว่า $L \\ge \\frac{v_{\\max}^2}{2}\\left(\\frac{1}{a_1}+\\frac{1}{a_2}\\right)$ มิฉะนั้นรถไฟจะเร่งไม่ทันถึง $v_{\\max}$ และกราฟจะกลายเป็นรูปสามเหลี่ยมแทนคางหมู!',
+    },
+    selfCheck: {
+      id: 'check-pre-kin-0',
+      promptTh: 'หากระยะทาง $L$ สั้นเกินกว่าที่รถไฟจะเร่งถึง $v_{\\max}$ ได้ กราฟ $v$-$t$ จะกลายเป็นรูปสามเหลี่ยม — เวลาสั้นที่สุด $T_{\\min}$ จะมีค่าเท่าใด?',
+      optionsTh: [
+        '$T_{\\min} = \\sqrt{2L\\left(\\frac{1}{a_1} + \\frac{1}{a_2}\\right)}$',
+        '$T_{\\min} = \\sqrt{\\frac{2L}{a_1 + a_2}}$',
+        '$T_{\\min} = \\frac{L}{a_1} + \\frac{L}{a_2}$',
+        '$T_{\\min} = 2\\sqrt{\\frac{L}{a_1 a_2}}$',
+      ],
+      correctOptionIndex: 0,
+      explanationTh:
+        'ถูกต้อง! พื้นที่สามเหลี่ยม $L = \\frac{1}{2}v_{\\text{peak}} T$ โดย $T = v_{\\text{peak}}(\\frac{1}{a_1}+\\frac{1}{a_2})$ กำจัด $v_{\\text{peak}}$ จะได้ $T = \\sqrt{2L(\\frac{1}{a_1}+\\frac{1}{a_2})}$ เป๊ะ!',
+    },
+  },
+  {
     id: 'prob-pre-mech-1',
     code: 'PRE-C1-M01',
     sourceExam: 'แนวข้อสอบคัดเลือก สอวน. ค่าย 1 (หัวข้อ 1, 2, 5)',

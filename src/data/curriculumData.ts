@@ -37,56 +37,41 @@ export const CURRICULUM_TOPICS: Topic[] = [
         theoryMarkdownTh: `
 ในฟิสิกส์ระดับมัธยมปลายทั่วไป กฎการเคลื่อนที่มักถูกนำเสนอด้วยสูตรสำเร็จรูป เช่น $s = vt$ หรือ $v = u + at$ แต่ในฟิสิกส์โอลิมปิก สอวน. **แคลคูลัสคือภาษาธรรมชาติ** ที่ใช้อธิบายการเปลี่ยนแปลงอย่างต่อเนื่อง
 
-### 1. อนุพันธ์ (Derivatives) และอัตราการเปลี่ยนแปลงขณะใดขณะหนึ่ง
-ให้อนุภาคเคลื่อนที่โดยมีตำแหน่ง $x$ เป็นฟังก์ชันของเวลา $t$ ค่าความเร็วขณะใดขณะหนึ่งนิยามจากลิมิต:
-$$\\frac{df}{dx} = \\lim_{\\Delta x \\to 0} \\frac{f(x + \\Delta x) - f(x)}{\\Delta x}$$
+### 1. อนุพันธ์ (Derivatives) และความหมายเชิงเรขาคณิตของผลต่างเชิงอนุพันธ์
+ให้อนุภาคเคลื่อนที่โดยมีตำแหน่ง $x$ เป็นฟังก์ชันของเวลา $t$ ค่าความเร็วขณะใดขณะหนึ่งนิยามจากลิมิตความชันของเส้นตัด (Secant) ที่หดเข้าหาเส้นสัมผัส (Tangent):
+
+:::figure[calc-derivative-integral-geom|sky]
+รูปที่ 1.1 (ซ้าย) ความหมายเชิงเรขาคณิตของอนุพันธ์ $df = f'(x)dx$ และเทอมความโค้งเทย์เลอร์ $\\frac{1}{2}f''(x)(dx)^2$ และ (ขวา) แถบพื้นที่ริมันน์ $dA = f(x)dx$ ซึ่งพิสูจน์ทฤษฎีบทหลักมูลของแคลคูลัส (FTC)
+:::
+
+:::formula[(1.1)]
+$$\\frac{df}{dx} = \\lim_{\\Delta x \\to 0} \\frac{f(x + \\Delta x) - f(x)}{\\Delta x}, \\qquad \\frac{d}{dx}\\left[\\int_a^x f(\\xi)\\,d\\xi\\right] = f(x)$$
+:::
 
 #### กฎพื้นฐานของอนุพันธ์ที่ต้องใช้คล่องแคล่ว:
 1. **กฎผลบวก/ผลต่าง:** $\\frac{d}{dx}(u \\pm v) = \\frac{du}{dx} \\pm \\frac{dv}{dx}$
 2. **กฎผลคูณ:** $\\frac{d}{dx}(uv) = u\\frac{dv}{dx} + v\\frac{du}{dx}$
 3. **กฎผลหาร:** $\\frac{d}{dx}\\left(\\frac{u}{v}\\right) = \\frac{v\\frac{du}{dx} - u\\frac{dv}{dx}}{v^2}$
-4. **กฎลูกโซ่ (Chain Rule):** เมื่อ $y = f(u)$ และ $u = g(x)$ จะได้:
-$$\\frac{dy}{dx} = \\frac{dy}{du}\\frac{du}{dx}$$
-ตัวอย่างในฟิสิกส์: การแปลงความเร่ง $a = \\frac{dv}{dt} = \\frac{dv}{dx}\\frac{dx}{dt} = v\\frac{dv}{dx}$
+4. **กฎลูกโซ่ (Chain Rule):** เมื่อ $y = f(u)$ และ $u = g(x)$ จะได้ $\\frac{dy}{dx} = \\frac{dy}{du}\\frac{du}{dx}$ — ตัวอย่างสำคัญในฟิสิกส์: $a = \\frac{dv}{dt} = \\frac{dv}{dx}\\frac{dx}{dt} = v\\frac{dv}{dx}$
 
 #### ตารางอนุพันธ์มาตรฐาน (Standard Derivatives & Hyperbolic Functions):
-- $\\frac{d}{dx}(x^n) = n x^{n-1}$
-- $\\frac{d}{dx}(\\sin x) = \\cos x, \\quad \\frac{d}{dx}(\\cos x) = -\\sin x, \\quad \\frac{d}{dx}(\\tan x) = \\sec^2 x$
-- $\\frac{d}{dx}(e^x) = e^x, \\quad \\frac{d}{dx}(\\ln x) = \\frac{1}{x}, \\quad \\frac{d}{dx}(a^x) = a^x \\ln a$
-- **ฟังก์ชันไฮเพอร์โบลิก (Hyperbolic):**
-  - $\\sinh x = \\frac{e^x - e^{-x}}{2} \\implies \\frac{d}{dx}(\\sinh x) = \\cosh x$
-  - $\\cosh x = \\frac{e^x + e^{-x}}{2} \\implies \\frac{d}{dx}(\\cosh x) = \\sinh x$
-  - เอกลักษณ์พื้นฐาน: $\\cosh^2 x - \\sinh^2 x = 1$
+- $\\frac{d}{dx}(x^n) = n x^{n-1}$, $\\frac{d}{dx}(\\sin x) = \\cos x$, $\\frac{d}{dx}(\\cos x) = -\\sin x$, $\\frac{d}{dx}(\\tan x) = \\sec^2 x$
+- $\\frac{d}{dx}(e^x) = e^x$, $\\frac{d}{dx}(\\ln x) = \\frac{1}{x}$, $\\frac{d}{dx}(a^x) = a^x \\ln a$
+- **ฟังก์ชันไฮเพอร์โบลิก:** $\\sinh x = \\frac{e^x - e^{-x}}{2}$, $\\cosh x = \\frac{e^x + e^{-x}}{2}$, และ $\\cosh^2 x - \\sinh^2 x = 1$
 
 ---
 
-### 2. ปริพันธ์ (Integrals) และทฤษฎีบทหลักมูล
-ปริพันธ์ไม่จำกัดเขต (Indefinite Integral) ทำหน้าที่เป็น **อนุพันธ์ย้อนกลับ (Anti-derivative)**:
-$$F(x) = \\int f(x) dx \\iff \\frac{dF}{dx} = f(x)$$
+### 2. ปริพันธ์ทีละส่วน (Integration by Parts) & อนุกรมเทย์เลอร์ (Taylor Series)
+- **Integration by Parts:** $\\int u\\,dv = uv - \\int v\\,du$ (ได้จากกฎผลคูณของอนุพันธ์)
+- **อนุกรมเทย์เลอร์–แมคลอรินที่ต้องใช้คล่องในห้องสอบ สอวน.:**
+  1. $e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\dots$
+  2. $\\sin x = x - \\frac{x^3}{3!} + \\dots, \\qquad \\cos x = 1 - \\frac{x^2}{2!} + \\dots$
+  3. $\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots \\quad (|x| < 1)$
+  4. **ทวินาม (Binomial Series):** $(1 + x)^n = 1 + nx + \\frac{n(n-1)}{2!}x^2 + \\dots \\quad (|x| < 1)$
 
-**ทฤษฎีบทหลักมูลของแคลคูลัส (Fundamental Theorem of Calculus):**
-$$\\frac{d}{dx} \\left[ \\int_a^x f(\\xi) d\\xi \\right] = f(x)$$
-เมื่อ $\\xi$ เป็นตัวแปรหุ่น (Dummy Variable)
-
-#### เทคนิคการอินทิเกรตทีละส่วน (Integration by Parts):
-ได้มาจากกฎผลคูณของการหาอนุพันธ์:
-$$\\int u \\, dv = uv - \\int v \\, du$$
-ใช้บ่อยเมื่อฟังก์ชันในอินทิกรัลเป็นผลคูณระหว่างพหุนามและตรีโกณมิติหรือเอกซ์โพเนนเชียล เช่น $\\int t e^{-\\gamma t} dt$ ในโจทย์การเคลื่อนที่แบบหน่วง
-
----
-
-### 3. อนุกรมอนันต์และการกระจายเทย์เลอร์ (Taylor & Maclaurin Series)
-เมื่อฟังก์ชัน $f(x)$ หาอนุพันธ์ได้ทุกอันดับที่จุด $x = 0$ เราสามารถกระจายฟังก์ชันเป็นอนุกรมกำลัง (Maclaurin Series):
-$$f(x) = f(0) + f'(0)x + \\frac{f''(0)}{2!}x^2 + \\frac{f'''(0)}{3!}x^3 + \\dots + \\frac{f^{(n)}(0)}{n!}x^n + \\dots$$
-
-#### อนุกรมสำคัญที่นักเรียนฟิสิกส์ สอวน. ต้องจำขึ้นใจ:
-1. $e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\dots$
-2. $\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots$
-3. $\\cos x = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots$
-4. $\\ln(1 + x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots \\quad (|x| < 1)$
-5. **การกระจายทวินาม (Binomial Series):**
-$$(1 + x)^n = 1 + nx + \\frac{n(n-1)}{2!}x^2 + \\dots \\quad (|x| < 1)$$
-เมื่อ $x \\ll 1$ เราประมาณ $(1 + x)^n \\approx 1 + nx$ ซึ่งใช้คำนวณการเปลี่ยนแปลงความเร่งโน้มถ่วงตามระดับความสูง หรือแรงดึงดูดระหว่างมวลได้อย่างรวดเร็ว
+:::remark[ข้อสังเกต: การประมาณเชิงเรขาคณิตด้วยเทย์เลอร์ (Physics Meerkat & Morin Strategy)]
+อันดับที่ 1 ($f(x_0) + f'(x_0)\\Delta x$) คือการแทนเส้นโค้งด้วย **เส้นตรงสัมผัส** ส่วนอันดับที่ 2 ($+\\frac{1}{2}f''(x_0)(\\Delta x)^2$) คือการแทนหลุมศักย์ด้วย **พาราโบลา** ซึ่งเป็นเหตุผลว่าทำไมการสั่นเล็กๆ รอบจุดสมดุลจึงเป็น SHM เสมอ!
+:::
         `,
         derivations: [
           {
@@ -94,6 +79,9 @@ $$(1 + x)^n = 1 + nx + \\frac{n(n-1)}{2!}x^2 + \\dots \\quad (|x| < 1)$$
             topicId: 'math-tools',
             titleTh: 'การพิสูจน์อนุพันธ์ของฟังก์ชันเลขชี้กำลัง $\\frac{d}{dx}(a^x) = a^x \\ln a$ จาก First Principles',
             objectiveTh: 'พิสูจน์ที่มาของอนุพันธ์ของเลขยกกำลังฐานใดๆ $a > 0$ โดยแปลงผ่านฟังก์ชันลอการิทึมธรรมชาติและกฎลูกโซ่ ตามเนื้อหาโครงการตำรา สอวน.',
+            proofStyle: 'dual',
+            diagramId: 'calc-derivative-integral-geom',
+            diagramTheme: 'sky',
             startingAssumptions: [
               {
                 id: 'asm-exp-1',

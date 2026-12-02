@@ -23,37 +23,44 @@ export const TPHO_EM_TOPIC: Topic = {
       theoryMarkdownTh: `
 ไฟฟ้าสถิตในระดับ **ค่าย 2 และ TPhO** ก้าวข้ามกฎคูลอมบ์ของจุดประจุธรรมดาไปสู่ปัญหา **ตัวนำที่มีประจุเหนี่ยวนำ** และ **วัสดุไดอิเล็กทริก** ตามตำรา *David J. Griffiths — Introduction to Electrodynamics* (บทที่ 2–4), *Purcell* และ *ตำรา สอวน. ฟิสิกส์แม่เหล็กไฟฟ้า* ใน Google Drive
 
-### 1. กฎเกาส์ในรูปอนุพันธ์และทฤษฎีบทความเป็นหนึ่งเดียว (Uniqueness Theorem)
-$$\\vec{\\nabla}\\cdot\\vec{E} = \\frac{\\rho}{\\varepsilon_0}, \\qquad \\vec{\\nabla}\\times\\vec{E} = \\vec{0} \\implies \\nabla^2 V = -\\frac{\\rho}{\\varepsilon_0}$$
-**ทฤษฎีบทความเป็นหนึ่งเดียว (Griffiths Sec. 3.1.5):** หากเราหาฟังก์ชันศักย์ $V(\\vec{r})$ ที่สอดคล้องสมการปัวซงภายในบริเวณที่สนใจ **และ** สอดคล้องเงื่อนไขขอบ (เช่น $V = 0$ บนผิวตัวนำต่อลงดิน) คำตอบนั้นคือคำตอบที่ถูกต้อง **เพียงหนึ่งเดียวเท่านั้น** ไม่ว่าจะเดามาด้วยวิธีใด!
+:::definition[นิยาม 2.1: ทฤษฎีบทความเป็นหนึ่งเดียว (Uniqueness Theorem — Griffiths Sec. 3.1.5)]
+ภายในบริเวณที่กำหนดการกระจายประจุ $\\rho(\\vec{r})$ หากเราพบฟังก์ชันศักย์ $V(\\vec{r})$ ที่สอดคล้องสมการปัวซง $\\nabla^2 V = -\\rho/\\varepsilon_0$ **และ** สอดคล้องเงื่อนไขขอบ (เช่น $V = 0$ บนผิวตัวนำต่อลงดิน) คำตอบนั้นคือคำตอบที่ถูกต้อง **เพียงหนึ่งเดียวเท่านั้น** ไม่ว่าจะหามาด้วยวิธีประจุภาพหรือการเดาใดๆ ก็ตาม
+:::
 
-### 2. วิธีประจุภาพ (The Method of Images — Griffiths Sec. 3.2)
-- **ประจุ $q$ สูงระยะ $d$ เหนือระนาบตัวนำอนันต์ต่อลงดิน ($z=0$):**
-  วางประจุภาพ $q' = -q$ ที่ตำแหน่ง $(0, 0, -d)$ ศักย์ในครึ่งอวกาศ $z > 0$ คือ:
-  $$V(x,y,z) = \\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{\\sqrt{x^2+y^2+(z-d)^2}} - \\frac{1}{\\sqrt{x^2+y^2+(z+d)^2}}\\right)$$
-  - ความหนาแน่นประจุเหนี่ยวนำบนระนาบ: $\\sigma(\\rho) = -\\varepsilon_0\\left.\\frac{\\partial V}{\\partial z}\\right|_{z=0} = -\\frac{qd}{2\\pi(\\rho^2 + d^2)^{3/2}}$
-  - แรงดึงดูดเข้าสู่แผ่นตัวนำ: $F = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2}$
-  - **ข้อควรระวังระดับ TPhO!** พลังงานของระบบคือ $W = -\\frac{q^2}{16\\pi\\varepsilon_0 d}$ ซึ่งเท่ากับ **ครึ่งหนึ่ง** ของพลังงานคู่ประจุอิสระ $(-\\frac{q^2}{8\\pi\\varepsilon_0 d})$ เพราะสนามไฟฟ้ามีอยู่แค่ครึ่งอวกาศ $z > 0$ เท่านั้น!
-- **ประจุ $q$ ห่างจากจุดศูนย์กลางทรงกลมตัวนำรัศมี $R$ ต่อลงดินเป็นระยะ $a > R$:**
-  วางประจุภาพ $q' = -\\frac{R}{a}q$ ที่ระยะ $b = \\frac{R^2}{a}$ จากจุดศูนย์กลางบนแนวเส้นเชื่อมเดิม!
+### 1. วิธีประจุภาพ (Method of Images — เรขาคณิตสามเหลี่ยมคล้ายอพอลโลเนียส)
 
-### 3. ความดันไฟฟ้าสถิตบนผิวตัวนำ (Electrostatic Pressure — Griffiths Sec. 2.5.3)
-บนผิวตัวนำที่มีความหนาแน่นประจุ $\\sigma$ สนามทันทีนอกผิวคือ $E_{\\text{out}} = \\sigma/\\varepsilon_0$ แต่สนามที่กระทำต่อชิ้นประจุเองต้องเป็น **ค่าเฉลี่ยของสนามด้านในและด้านนอก** $E_{\\text{avg}} = \\frac{1}{2}(0 + \\sigma/\\varepsilon_0) = \\frac{\\sigma}{2\\varepsilon_0}$ จึงเกิดความดันผลักออกด้านนอกเสมอ:
-$$P_{\\text{elec}} = \\frac{\\sigma^2}{2\\varepsilon_0} = \\frac{1}{2}\\varepsilon_0 E_{\\text{out}}^2$$
+:::figure[em-method-of-images-sphere|sky]
+**รูปที่ 2.1 (เรขาคณิตวิธีประจุภาพบนทรงกลมต่อลงดิน — Griffiths Sec. 3.2.4):** เลือกตำแหน่งประจุภาพ $b = R^2/a$ เพื่อให้ $\\frac{b}{R} = \\frac{R}{a}$ ทำให้สามเหลี่ยม $\\triangle Oq'P \\sim \\triangle OPq$ (ด้าน-มุม-ด้านร่วมมุม $\\theta$) ส่งผลให้อัตราส่วนระยะห่าง $r'/r = R/a$ คงที่ทุกจุดบนผิวทรงกลม!
+:::
 
-### 4. สนามไฟฟ้าในไดอิเล็กทริก ($\\vec{P}, \\vec{D}$ และแรงดูดแผ่นไดอิเล็กทริก — Griffiths Ch. 4)
-เมื่อใส่ฉนวนโพลาไรซ์ $\\vec{P}$ จะเกิดประจุผูกพัน $\\sigma_b = \\vec{P}\\cdot\\hat{n}$ และ $\\rho_b = -\\vec{\\nabla}\\cdot\\vec{P}$ นิยามเวกเตอร์การกระจัดไฟฟ้า $\\vec{D} \\equiv \\varepsilon_0\\vec{E} + \\vec{P}$ จะได้กฎเกาส์สำหรับประจุอิสระเท่านั้น:
-$$\\oint \\vec{D}\\cdot d\\vec{A} = Q_{f,\\text{enc}}, \\qquad \\vec{D} = \\varepsilon\\vec{E} = \\kappa\\varepsilon_0\\vec{E} \\; (\\text{Linear Dielectric})$$
-- **แรงดึงดูดแผ่นไดอิเล็กทริกเข้าในตัวเก็บประจุ:**
-  - กรณีต่อแบตเตอรี่คงที่ ($V = \\text{const}$): $F = +\\frac{1}{2}V^2\\frac{dC}{dx}$ (ระวัง! เครื่องหมายบวกเพราะแบตเตอรี่จ่ายงาน $V\\,dQ = 2\\,dU$!)
-  - กรณีปลดแบตเตอรี่ ($Q = \\text{const}$): $F = -\\frac{dU}{dx} = -\\frac{d}{dx}\\left(\\frac{Q^2}{2C}\\right) = +\\frac{Q^2}{2C^2}\\frac{dC}{dx}$ (ได้แรงเท่ากันเป๊ะที่ค่า $V$ เดียวกัน!)
+:::formula[(2.1)]
+$$b = \\frac{R^2}{a}, \\qquad q' = -\\frac{R}{a}q \\qquad \\text{(ทรงกลมต่อลงดิน)}$$
+$$P_{\\text{elec}} = \\frac{\\sigma^2}{2\\varepsilon_0} = \\frac{1}{2}\\varepsilon_0 E_{\\text{out}}^2, \\qquad \\oint \\vec{D}\\cdot d\\vec{A} = Q_{f,\\text{enc}} \\; (\\vec{D} = \\varepsilon_0\\vec{E} + \\vec{P})$$
+note: สำหรับระนาบตัวนำอนันต์ ($R\\to\\infty$): ประจุภาพ $q' = -q$ ที่ระยะ $-d$, แรงดึงดูด $F = -\\frac{q^2}{16\\pi\\varepsilon_0 d^2}$ และพลังงานระบบ $W = -\\frac{q^2}{16\\pi\\varepsilon_0 d}$ (ครึ่งหนึ่งของคู่ประจุอิสระ!)
+:::
+
+- **ความหนาแน่นประจุเหนี่ยวนำบนระนาบตัวนำ:** $\\sigma(\\rho) = -\\varepsilon_0\\left.\\frac{\\partial V}{\\partial z}\\right|_{z=0} = -\\frac{qd}{2\\pi(\\rho^2 + d^2)^{3/2}}$
+
+### 2. ความดันไฟฟ้าสถิตและไดอิเล็กทริก (Electrostatic Pressure & Dielectrics)
+
+:::figure[em-gauss-pillbox-capacitor|peach]
+**รูปที่ 2.2 (ผิวเกาส์ทรงกล่องยาบนผิวตัวนำ — Griffiths Sec. 2.5.3):** สนามไฟฟ้ากระโดดจาก $0$ (ในเนื้อตัวนำ) เป็น $\\sigma/\\varepsilon_0$ (ทันทีนอกผิว) ดังนั้นสนามเฉลี่ยที่ผลักชิ้นประจุ $\\sigma\\,dA$ เองคือ $E_{\\text{avg}} = \\frac{\\sigma}{2\\varepsilon_0}$ เกิดความดันไฟฟ้าสถิตผลักออก $P_{\\text{elec}} = \\frac{\\sigma^2}{2\\varepsilon_0}$ เสมอ
+:::
+
+:::remark[ข้อสังเกต TPhO: เครื่องหมายแรงดูดแผ่นไดอิเล็กทริกเข้าตัวเก็บประจุ!]
+- กรณี **ปลดแบตเตอรี่** ($Q = \\text{const}$): $F = -\\frac{dU}{dx} = -\\frac{d}{dx}\\left(\\frac{Q^2}{2C}\\right) = +\\frac{Q^2}{2C^2}\\frac{dC}{dx} > 0$
+- กรณี **ต่อแบตเตอรี่คงที่** ($V = \\text{const}$): อย่าลืมงานที่แบตเตอรี่จ่ายให้ระบบ $dW_{\\text{batt}} = V\\,dQ = V^2 dC = +2\\,dU$! จึงได้ $F = +\\frac{1}{2}V^2\\frac{dC}{dx}$ (**เครื่องหมายบวก!** และมีขนาดเท่ากรณี $Q$ คงที่ทุกประการ ณ แรงดัน $V$ เดียวกัน)
+:::
       `,
       derivations: [
         {
           id: 'deriv-tpho-image-sphere',
           topicId: 'tpho-electromagnetism',
-          titleTh: 'การพิสูจน์ตำแหน่งและขนาดประจุภาพของทรงกลมตัวนำต่อลงดิน (Griffiths Sec. 3.2.4)',
+          titleTh: 'การพิสูจน์วิธีประจุภาพทรงกลมตัวนำต่อลงดิน: เทียบวิธีเรขาคณิตสามเหลี่ยมคล้ายอพอลโลเนียส กับกฎของโคไซน์ (Griffiths Sec. 3.2.4)',
           objectiveTh: 'หาขนาดประจุภาพ $q\'$ และตำแหน่ง $b$ ที่ทำให้ศักย์ไฟฟ้าบนผิวทรงกลมรัศมี $R$ เป็นศูนย์ทุกจุดเมื่อมีจุดประจุ $q$ อยู่ที่ระยะ $a > R$',
+          proofStyle: 'dual',
+          diagramId: 'em-method-of-images-sphere',
+          diagramCaptionTh: 'การพิสูจน์เชิงเรขาคณิต: $\\triangle Oq\'P \\sim \\triangle OPq$ บังคับให้ $r\'/r = R/a$ คงที่ตลอดทุกมุม $\\theta$',
           startingAssumptions: [
             {
               id: 'asm-img-1',
@@ -64,29 +71,29 @@ $$\\oint \\vec{D}\\cdot d\\vec{A} = Q_{f,\\text{enc}}, \\qquad \\vec{D} = \\vare
           steps: [
             {
               stepNumber: 1,
-              titleTh: 'เขียนเงื่อนไขศักย์เป็นศูนย์บนผิวทรงกลม ณ มุม $\\theta$ ใดๆ',
-              latexMath: 'V(R,\\theta) = \\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{q}{\\sqrt{R^2 + a^2 - 2aR\\cos\\theta}} + \\frac{q\'}{\\sqrt{R^2 + b^2 - 2bR\\cos\\theta}}\\right) = 0',
-              physicalIntuitionTh: 'เราต้องการให้เทอม $\\cos\\theta$ ตัดกันหมดทุกมุม $\\theta \\in [0, \\pi]$ ซึ่งทำได้ก็ต่อเมื่ออัตราส่วนของรากที่สองเป็นค่าคงที่',
-              mathOperationTh: 'ใช้กฎของโคไซน์หาระยะจากจุดบนผิวทรงกลมถึง $q$ และ $q\'$',
-            },
-            {
-              stepNumber: 2,
-              titleTh: 'จัดรูปเทียบสัมประสิทธิ์หน้า $1$ และหน้า $\\cos\\theta$ ภายใต้รากที่สอง',
-              latexMath: '\\frac{R^2 + a^2 - 2aR\\cos\\theta}{R^2 + b^2 - 2bR\\cos\\theta} = \\left(\\frac{q}{q\'}\\right)^2 = \\text{const} \\implies \\frac{R^2 + a^2}{R^2 + b^2} = \\frac{a}{b}',
-              physicalIntuitionTh: 'นี่คือเรขาคณิตของวงกลมอพอลโลเนียส (Circle of Apollonius) ที่ทำให้อัตราส่วนระยะห่างถึงจุดสองจุดคงที่ตลอดผิวทรงกลม!',
-              mathOperationTh: 'คูณไขว้แก้สมการ $(R^2 + a^2)b = (R^2 + b^2)a$',
+              titleTh: 'วิธีเรขาคณิต (สามเหลี่ยมคล้ายอพอลโลเนียส): ตั้งเงื่อนไขให้ $r\'/r$ คงที่ทุกจุด $P$ บนผิวทรงกลม',
+              latexMath: '\\frac{q}{r} + \\frac{q\'}{r\'} = 0 \\implies \\frac{r\'}{r} = -\\frac{q\'}{q} = \\text{const} \\xleftarrow{\\triangle Oq\'P \\sim \\triangle OPq} \\frac{b}{R} = \\frac{R}{a} = \\frac{r\'}{r}',
+              physicalIntuitionTh: 'ดูรูปที่ 2.1: สามเหลี่ยม $\\triangle Oq\'P$ และ $\\triangle OPq$ ใช้มุม $\\theta$ ร่วมกัน หากเลือก $b/R = R/a$ ทั้งสองสามเหลี่ยมจะคล้ายกันทันที (ด.ม.ด.) ได้ $b = R^2/a$ และ $r\'/r = R/a$ โดยแทบไม่ต้องคิดพีชคณิต!',
+              mathOperationTh: 'หลักการผกผันในวงกลม (Circle Inversion / Apollonius Sphere)',
               isCrucialLeap: true,
             },
             {
+              stepNumber: 2,
+              titleTh: 'วิธีพีชคณิตทั่วไป (กฎของโคไซน์): ตรวจยืนยันโดยเขียน $V(R,\\theta) = 0$ ทุกมุม $\\theta$',
+              latexMath: '\\frac{R^2 + a^2 - 2aR\\cos\\theta}{R^2 + b^2 - 2bR\\cos\\theta} = \\left(\\frac{q}{q\'}\\right)^2 = \\text{const} \\implies \\frac{R^2 + a^2}{R^2 + b^2} = \\frac{a}{b}',
+              physicalIntuitionTh: 'เพื่อให้เทอม $\\cos\\theta$ ตัดกันหมดทุกมุม $\\theta \\in [0, \\pi]$ อัตราส่วนพจน์คงที่ต้องเท่ากับอัตราส่วนสัมประสิทธิ์หน้า $\\cos\\theta$',
+              mathOperationTh: 'คูณไขว้แก้สมการ $(R^2 + a^2)b = (R^2 + b^2)a$',
+            },
+            {
               stepNumber: 3,
-              titleTh: 'แยกตัวประกอบหา $b$ และแทนกลับหา $q\'$',
+              titleTh: 'แยกตัวประกอบหา $b$ และแทนกลับหา $q\'$ (พร้อมขยายสู่ทรงกลมเป็นกลางอิสระ)',
               latexMath: '(a - b)(ab - R^2) = 0 \\xrightarrow{b < R < a} b = \\frac{R^2}{a}, \\qquad q\' = -q\\sqrt{\\frac{b}{a}} = -\\frac{R}{a}q',
               physicalIntuitionTh: 'หากทรงกลมเป็นตัวนำอิสระเป็นกลาง (ไม่ต่อลงดิน) เพียงวางประจุภาพตัวที่สอง $q\'\' = -q\' = +\\frac{R}{a}q$ ไว้ที่จุดศูนย์กลางทรงกลมเพิ่มอีกหนึ่งตัวเพื่อรักษาประจุสุทธิเป็นศูนย์!',
-              mathOperationTh: 'ตรวจคำตอบที่ $a \\to R^+$ จะได้ $b \\to R^-$ และ $q\' \\to -q$ เหมือนระนาบตัวนำ',
+              mathOperationTh: 'ตรวจลิมิตที่ $a \\to R^+$ จะได้ $b \\to R^-$ และ $q\' \\to -q$ ลดรูปเป็นระนาบตัวนำทันที',
             },
           ],
           finalResultLatex: 'b = \\frac{R^2}{a}, \\qquad q\' = -\\frac{R}{a}q',
-          takeawayTh: 'ทริกประจุภาพทรงกลม (ทั้งกรณีต่อลงดินและกรณีเป็นกลางอิสระ) เป็นโจทย์แม่เหล็กไฟฟ้ายอดฮิตของค่าย 2 และ TPhO ที่แก้ได้ภายในไม่กี่บรรทัดเมื่อเข้าใจสมการนี้',
+          takeawayTh: 'ทริกประจุภาพทรงกลม (ทั้งกรณีต่อลงดินและกรณีเป็นกลางอิสระ) เป็นโจทย์แม่เหล็กไฟฟ้ายอดฮิตของค่าย 2 และ TPhO ที่แก้ได้ภายในไม่กี่บรรทัดเมื่อจำเรขาคณิต $\\triangle Oq\'P \\sim \\triangle OPq$!',
         },
       ],
       relatedProblemIds: ['prob-tpho-image-sphere-neutral', 'prob-tpho-dielectric-slab-oscillation'],
@@ -98,26 +105,39 @@ $$\\oint \\vec{D}\\cdot d\\vec{A} = Q_{f,\\text{enc}}, \\qquad \\vec{D} = \\vare
       order: 2,
       titleTh: '2.2 แม่เหล็กสถิต สนามไขว้ E×B การเหนี่ยวนำฟาราเดย์ และวงจร RLC เชิงซ้อน',
       summaryTh:
-        'กฎบิโอต์-ซาวาร์ตและแอมแปร์ การเคลื่อนที่แบบไซคลอยด์ในสนามไขว้ E×B เวกเตอร์ศักย์แม่เหล็ก A ฟาราเดย์ ตัวเหนี่ยวนำร่วม M และอิมพีแดนซ์เชิงซ้อน (Griffiths Ch. 5 & 7, Purcell Ch. 7–8)',
+        'กฎบิโอต์-ซาวาร์ตและอนุภาคกระแส กฎแอมแปร์ การเคลื่อนที่แบบไซคลอยด์ในสนามไขว้ E×B เวกเตอร์ศักย์แม่เหล็ก A ฟาราเดย์ ตัวเหนี่ยวนำร่วม M และอิมพีแดนซ์เชิงซ้อน (Griffiths Ch. 5 & 7, สอวน. แม่เหล็กไฟฟ้า หน้า 155–156)',
       readTimeMinutes: 24,
       theoryMarkdownTh: `
-สนามสอบ TPhO ชอบผสม **กลศาสตร์ + แม่เหล็กไฟฟ้า** เข้าด้วยกัน เช่น อนุภาคประจุเคลื่อนที่ในสนามไขว้ $\\vec{E}\\times\\vec{B}$, แท่งตัวนำไถลบนรางเอียงต่อตัวเก็บประจุหรือตัวเหนี่ยวนำ, หรือวงจรตัวเหนี่ยวนำคู่ควบที่มีค่าความเหนี่ยวนำร่วม $M$
+สนามสอบ TPhO ชอบผสม **กลศาสตร์ + แม่เหล็กไฟฟ้า** เข้าด้วยกัน เช่น แรงระหว่างอนุภาคกระแส (Current Elements), อนุภาคประจุเคลื่อนที่ในสนามไขว้ $\\vec{E}\\times\\vec{B}$, แท่งตัวนำไถลบนรางเอียงต่อตัวเก็บประจุหรือตัวเหนี่ยวนำ, หรือวงจรตัวเหนี่ยวนำคู่ควบที่มีค่าความเหนี่ยวนำร่วม $M$
 
-### 1. กฎบิโอต์–ซาวาร์ต, กฎแอมแปร์ และเวกเตอร์ศักย์ $\\vec{A}$
-$$\\vec{B}(\\vec{r}) = \\frac{\\mu_0}{4\\pi}\\int \\frac{I\\,d\\vec{l}'\\times\\hat{\\mathscr{r}}}{\\mathscr{r}^2}, \\qquad \\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}, \\qquad \\vec{B} = \\vec{\\nabla}\\times\\vec{A}$$
-> **สมบัติอันงดงามของ $\\vec{A}$ ใน TPhO:** ฟลักซ์แม่เหล็กผ่านห่วงปิด $\\Phi_B = \\oint \\vec{A}\\cdot d\\vec{l}$ และสนามไฟฟ้าเหนี่ยวนำที่เกิดจากฟลักซ์เปลี่ยนแปลง (เช่น นอกโซลีนอยด์ยาวที่มี $dI/dt$) คือ $\\vec{E}_{\\text{ind}} = -\\frac{\\partial\\vec{A}}{\\partial t}$!
+### 1. อนุภาคกระแส กฎบิโอต์–ซาวาร์ต และเวกเตอร์ศักย์ $\\vec{A}$ (อ้างอิง *ตำรา สอวน. ฟิสิกส์แม่เหล็กไฟฟ้า หน้า 155–156*)
 
-### 2. การเคลื่อนที่ของประจุในสนามไขว้ $\\vec{E} \\perp \\vec{B}$ (Cycloid & $\\vec{E}\\times\\vec{B}$ Drift — Griffiths Ex. 5.2)
-อนุภาคประจุ $q$ มวล $m$ ในสนาม $\\vec{E} = E\\hat{j}$ และ $\\vec{B} = B\\hat{k}$ มีสมการลอเรนตซ์ $m\\vec{a} = q(\\vec{E} + \\vec{v}\\times\\vec{B})$
-**เคล็ดลับเปลี่ยนกรอบอ้างอิง:** ก้าวเข้าสู่กรอบที่เคลื่อนที่ด้วยความเร็ว **ดริฟต์**:
-$$\\vec{v}_d = \\frac{\\vec{E}\\times\\vec{B}}{B^2} = \\frac{E}{B}\\hat{i}$$
-ในกรอบนี้สนามไฟฟ้าหายไปเป็นศูนย์ ($\\vec{E}' = \\vec{E} + \\vec{v}_d\\times\\vec{B} = \\vec{0}$) อนุภาคจึงหมุนเป็น **วงกลมสม่ำเสมอ** ด้วยความถี่ไซโคลตรอน $\\omega_c = qB/m$ เมื่อแปลงกลับสู่กรอบห้องแล็บ วิถีจึงเป็น **เส้นโค้งไซคลอยด์ (Cycloid)** ที่เลื่อนไปข้างหน้าด้วยความเร็วเฉลี่ย $E/B$ โดยไม่ขึ้นกับประจุหรือมวล!
+:::definition[นิยาม 2.2: อนุภาคกระแส (Current Element $I\\,\\delta\\vec{l}$) และกรอบความเร็วดริฟต์ $\\vec{v}_d$]
+1. **อนุภาคกระแส:** คือส่วนของลวดกระแสความยาวสั้นมาก $\\delta\\vec{l}$ ชี้ตามทิศกระแส $I$ ซึ่งเป็นหน่วยย่อยในการคำนวณแรงแม่เหล็กระหว่างวงจรปิดสองวงจรผ่านผลคูณไขว้สองชั้น (Triple Cross Product)
+2. **ความเร็วดริฟต์ในสนามไขว้ $\\vec{E} \\perp \\vec{B}$:** คือความเร็วกรอบอ้างอิง $\\vec{v}_d = \\frac{\\vec{E}\\times\\vec{B}}{B^2}$ ที่ทำให้สนามไฟฟ้าสัมพัทธ์หายไปเป็นศูนย์ ($\\vec{E}' = \\vec{E} + \\vec{v}_d\\times\\vec{B} = \\vec{0}$)
+:::
 
-### 3. กฎฟาราเดย์ ความเหนี่ยวนำร่วม และพลังงานสนามแม่เหล็ก
-$$\\mathcal{E} = -\\frac{d\\Phi_B}{dt}, \\qquad U_B = \\frac{1}{2}L_1 I_1^2 + \\frac{1}{2}L_2 I_2^2 + M I_1 I_2 = \\int \\frac{B^2}{2\\mu_0}\\,dV$$
-- **การอนุรักษ์ฟลักซ์ในวงจรตัวนำยิ่งยวด ($R = 0$):** หากห่วงตัวนำมีความต้านทานเป็นศูนย์ กฎฟาราเดย์ให้ $\\frac{d\\Phi_{\\text{total}}}{dt} = 0 \\implies \\Phi_{\\text{ext}} + LI = \\text{const}$ ตลอดเวลา!
-- **วิธีอิมพีแดนซ์เชิงซ้อน (Complex Impedance) สำหรับไฟฟ้ากระแสสลับ AC:**
-  $$Z_R = R, \\quad Z_L = i\\omega L, \\quad Z_C = \\frac{1}{i\\omega C}, \\quad \\langle P \\rangle = \\frac{1}{2}\\operatorname{Re}(\\tilde{V}\\tilde{I}^*) = I_{\\text{rms}}^2 R$$
+:::figure[em-current-element-biot-savart]
+**รูปที่ 2.3 (ต้นฉบับตำรา สอวน. แม่เหล็กไฟฟ้า หน้า 155–156):** กรอบพีชแสดงการแบ่งวงจรเป็นอนุภาคกระแส $I_1\\delta\\vec{l}_1$ และ $I_2\\delta\\vec{l}_2$ ที่ห่างกันด้วยเวกเตอร์ $\\vec{r}_{12}$ และกรอบฟ้าแสดงรูปขยายเรขาคณิตของผลคูณเวกเตอร์ $\\delta^{(2)}\\vec{F}_{21} = \\frac{\\mu_0}{4\\pi}\\frac{I_2\\delta\\vec{l}_2\\times(I_1\\delta\\vec{l}_1\\times\\hat{r}_{12})}{r_{12}^2}$
+:::
+
+:::formula[(2.2)]
+$$\\delta^{(2)}\\vec{F}_{21} = I_2\\delta\\vec{l}_2 \\times \\delta\\vec{B}_1, \\qquad \\delta\\vec{B}_1 = \\frac{\\mu_0}{4\\pi}\\frac{I_1\\delta\\vec{l}_1\\times\\hat{r}_{12}}{r_{12}^2}$$
+$$\\vec{v}_d = \\frac{\\vec{E}\\times\\vec{B}}{B^2}, \\qquad \\mathcal{E} = -\\frac{d\\Phi_B}{dt} = -\\frac{d}{dt}\\oint \\vec{A}\\cdot d\\vec{l}$$
+note: ในวงจรตัวนำยิ่งยวด ($R=0$) ฟลักซ์รวมอนุรักษ์ตลอดเวลา: $\\Phi_{\\text{ext}} + LI = \\text{const}$ และอิมพีแดนซ์ AC คือ $Z_R = R, \\; Z_L = i\\omega L, \\; Z_C = \\frac{1}{i\\omega C}$
+:::
+
+:::remark[ข้อสังเกตลึกซึ้งจาก สอวน. หน้า 156: กฎข้อที่ 3 ของนิวตันกับอนุภาคกระแส!]
+สำหรับชิ้นส่วนอนุภาคกระแสแยกเดี่ยวสองชิ้นที่ตั้งฉากกัน (เช่น $I_1\\delta\\vec{l}_1$ ชี้ไปหา $I_2\\delta\\vec{l}_2$) จะพบว่า $\\delta^{(2)}\\vec{F}_{21} \\neq -\\delta^{(2)}\\vec{F}_{12}$! อย่าตกใจว่ากฎนิวตันพัง — เมื่ออินทิเกรตรวมตลอด **วงจรปิดทั้งสองวง** พจน์ที่ทำลายความสมมาตรจะรวมกันเป็นศูนย์พอดี ($\\vec{F}_{21} = -\\vec{F}_{12}$ เสมอ!) และในกรณีประจุจุดเคลื่อนที่ โมเมนตัมที่ขาดหายไปถูกเก็บอยู่ใน **สนามแม่เหล็กไฟฟ้า** ($\\vec{g}_{\\text{em}} = \\varepsilon_0\\vec{E}\\times\\vec{B}$) นั่นเอง!
+:::
+
+### 2. เรขาคณิตวิถีไซคลอยด์ในสนามไขว้ $\\vec{E} \\perp \\vec{B}$ (Griffiths Ex. 5.2)
+
+:::figure[em-crossed-eb-cycloid|lavender]
+**รูปที่ 2.4 (เรขาคณิตวงกลมกลิ้งของวิถีไซคลอยด์):** ในกรอบอ้างอิงที่เลื่อนไปด้วยความเร็วดริฟต์ $\\vec{v}_d = (E/B)\\hat{i}$ อนุภาคหมุนเป็นวงกลมด้วยความถี่ไซโคลตรอน $\\omega_c = qB/m$ เมื่อแปลงกลับสู่กรอบห้องแล็บ จึงเทียบเท่า **จุดบนขอบล้อรัศมี $R = E/(\\omega_c B)$ ที่กลิ้งไม่ไถล** ไปตามแกน $x$ เกิดความสูงสูงสุด $y_{\\max} = 2R = \\frac{2mE}{qB^2}$!
+:::
+
+- **พลังงานสนามแม่เหล็กและการเหนี่ยวนำร่วม:** $U_B = \\frac{1}{2}L_1 I_1^2 + \\frac{1}{2}L_2 I_2^2 + M I_1 I_2 = \\int \\frac{B^2}{2\\mu_0}\\,dV$ และกำลังเฉลี่ยวงจร AC: $\\langle P \\rangle = \\frac{1}{2}\\operatorname{Re}(\\tilde{V}\\tilde{I}^*) = I_{\\text{rms}}^2 R$
       `,
       derivations: [
         {
@@ -125,6 +145,9 @@ $$\\mathcal{E} = -\\frac{d\\Phi_B}{dt}, \\qquad U_B = \\frac{1}{2}L_1 I_1^2 + \\
           topicId: 'tpho-electromagnetism',
           titleTh: 'แท่งตัวนำไถลบนรางไร้ความต้านทานที่ต่อกับตัวเก็บประจุ $C$ — มวลแม่เหล็กประสิทธิผล (Effective Mass)',
           objectiveTh: 'แสดงว่าเมื่อต่อตัวเก็บประจุ $C$ ที่ปลายรางแทนตัวต้านทาน แท่งตัวนำจะไม่ได้ถูกหน่วงจนหยุด แต่จะเคลื่อนที่ด้วยความเร่งคงที่เสมือนมวลเพิ่มขึ้นเป็น $m + B^2 L^2 C$',
+          proofStyle: 'dual',
+          diagramId: 'em-crossed-eb-cycloid',
+          diagramCaptionTh: 'พลวัตของประจุในสนามไขว้และรางตัวนำในสนามแม่เหล็กเชื่อมโยงกันผ่านแรงลอเรนตซ์และสมดุลพลังงานสนาม',
           startingAssumptions: [
             {
               id: 'asm-rail-1',
@@ -150,9 +173,9 @@ $$\\mathcal{E} = -\\frac{d\\Phi_B}{dt}, \\qquad U_B = \\frac{1}{2}L_1 I_1^2 + \\
             },
             {
               stepNumber: 3,
-              titleTh: 'แทนกระแส $I$ ลงในสมการกฎข้อที่ 2 ของนิวตันตามแนวราง',
+              titleTh: 'แทนกระแส $I$ ลงในสมการกฎข้อที่ 2 ของนิวตันตามแนวราง (และตรวจด้วยพลังงาน)',
               latexMath: 'mg\\sin\\theta - ILB = ma \\implies mg\\sin\\theta - (BLCa)LB = ma \\implies a = \\frac{mg\\sin\\theta}{m + B^2 L^2 C}',
-              physicalIntuitionTh: 'พลังงานศักย์โน้มถ่วงถูกแบ่งออกเป็นพลังงานจลน์ $\\frac{1}{2}mv^2$ และพลังงานไฟฟ้าในตัวเก็บประจุ $\\frac{1}{2}C(BLv)^2 = \\frac{1}{2}(B^2L^2C)v^2$ อย่างคงสัดส่วน!',
+              physicalIntuitionTh: 'ตรวจด้วยกฎอนุรักษ์พลังงาน: พลังงานรวม $T_{\\text{tot}} = \\frac{1}{2}mv^2 + \\frac{1}{2}C(BLv)^2 = \\frac{1}{2}(m + B^2L^2C)v^2$ แสดงให้เห็นทันทีว่า $m_{\\text{eff}} = m + B^2L^2C$!',
               mathOperationTh: 'ย้ายเทอม $B^2L^2Ca$ ไปรวมกับ $ma$ แล้วแก้หา $a$',
             },
           ],
@@ -172,34 +195,34 @@ $$\\mathcal{E} = -\\frac{d\\Phi_B}{dt}, \\qquad U_B = \\frac{1}{2}L_1 I_1^2 + \\
         'การเติมเต็มกฎแอมแปร์ด้วยกระแสกระจัด การพิสูจน์สมการคลื่นแม่เหล็กไฟฟ้า c = 1/√(μ₀ε₀) ทฤษฎีบทพอยน์ติง การไหลของพลังงานในสายโคแอกเชียล และความดันรังสี (Griffiths Ch. 7.3, 8.1, 9.2)',
       readTimeMinutes: 22,
       theoryMarkdownTh: `
-จุดสูงสุดของแม่เหล็กไฟฟ้าแบบคลาสสิกใน **Griffiths บทที่ 7–9** และ **TPhO** คือการรวมไฟฟ้าและแม่เหล็กเข้าเป็นสมการชุดเดียว — **สมการแมกซ์เวลล์ (Maxwell's Equations)**
+จุดสูงสุดของแม่เหล็กไฟฟ้าแบบคลาสสิกใน **Griffiths บทที่ 7–9** และ **TPhO** คือการรวมไฟฟ้าและแม่เหล็กเข้าเป็นสมการชุดเดียว — **สมการแมกซ์เวลล์ (Maxwell's Equations)** และทฤษฎีบทการไหลของพลังงานแม่เหล็กไฟฟ้าของพอยน์ติง
 
-### 1. สมการแมกซ์เวลล์ทั้ง 4 ในสุญญากาศ (รูปแบบอนุพันธ์และปริพันธ์)
-1. **กฎเกาส์ไฟฟ้า:** $\\vec{\\nabla}\\cdot\\vec{E} = \\frac{\\rho}{\\varepsilon_0} \\iff \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}$
-2. **กฎเกาส์แม่เหล็ก:** $\\vec{\\nabla}\\cdot\\vec{B} = 0 \\iff \\oint \\vec{B}\\cdot d\\vec{A} = 0$
-3. **กฎฟาราเดย์:** $\\vec{\\nabla}\\times\\vec{E} = -\\frac{\\partial\\vec{B}}{\\partial t} \\iff \\oint \\vec{E}\\cdot d\\vec{l} = -\\frac{d\\Phi_B}{dt}$
-4. **กฎแอมแปร์–แมกซ์เวลล์:** $\\vec{\\nabla}\\times\\vec{B} = \\mu_0\\vec{J} + \\mu_0\\varepsilon_0\\frac{\\partial\\vec{E}}{\\partial t} \\iff \\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}} + \\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}$
+### 1. สมการแมกซ์เวลล์ทั้ง 4 และเวกเตอร์พอยน์ติง
 
-> **ทำไมต้องมีกระแสกระจัด $I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt}$?** เพราะหากไม่มีเทอมนี้ การใส่ $\\vec{\\nabla}\\cdot$ บนกฎแอมแปร์จะขัดกับสมการความต่อเนื่องของประจุ $\\vec{\\nabla}\\cdot\\vec{J} + \\frac{\\partial\\rho}{\\partial t} = 0$ และทำให้ตัวเก็บประจุที่กำลังชาร์จให้คำตอบสนามแม่เหล็กไม่เท่ากันเมื่อเปลี่ยนพื้นผิวแอมแปร์!
+:::formula[(2.3)]
+$$\\vec{\\nabla}\\cdot\\vec{E} = \\frac{\\rho}{\\varepsilon_0}, \\qquad \\vec{\\nabla}\\cdot\\vec{B} = 0, \\qquad \\vec{\\nabla}\\times\\vec{E} = -\\frac{\\partial\\vec{B}}{\\partial t}, \\qquad \\vec{\\nabla}\\times\\vec{B} = \\mu_0\\vec{J} + \\mu_0\\varepsilon_0\\frac{\\partial\\vec{E}}{\\partial t}$$
+$$\\vec{S} = \\frac{1}{\\mu_0}(\\vec{E}\\times\\vec{B}), \\qquad -\\frac{\\partial u_{\\text{em}}}{\\partial t} = \\vec{\\nabla}\\cdot\\vec{S} + \\vec{J}\\cdot\\vec{E}, \\qquad c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}}$$
+note: ความหนาแน่นพลังงานสนาม $u_{\\text{em}} = \\frac{1}{2}\\varepsilon_0 E^2 + \\frac{1}{2\\mu_0}B^2$ และความหนาแน่นโมเมนตัมของคลื่นแม่เหล็กไฟฟ้า $\\vec{g} = \\vec{S}/c^2$
+:::
 
-### 2. ทฤษฎีบทพอยน์ติง (Poynting's Theorem — Griffiths Sec. 8.1.2)
-พลังงานแม่เหล็กไฟฟ้าไหลผ่านอวกาศด้วยความหนาแน่นฟลักซ์พลังงาน (เวกเตอร์พอยน์ติง):
-$$\\vec{S} = \\frac{1}{\\mu_0}(\\vec{E}\\times\\vec{B}) \\quad [\\text{W/m}^2]$$
-สมการอนุรักษ์พลังงานเชิงอนุพันธ์:
-$$-\\frac{\\partial u_{\\text{em}}}{\\partial t} = \\vec{\\nabla}\\cdot\\vec{S} + \\vec{J}\\cdot\\vec{E}, \\qquad u_{\\text{em}} = \\frac{1}{2}\\varepsilon_0 E^2 + \\frac{1}{2\\mu_0}B^2$$
-> **ภาพที่ขัดสามัญสำนึกแต่เป็นความจริง (Griffiths Ex. 8.1):** พลังงานความร้อน $I^2R$ ในลวดตัวต้านทานไม่ได้ไหล *ตามแนวแกนลวด* จากแบตเตอรี่ แต่ไหล **พุ่งเข้าทางด้านข้างของลวดจากสนาม $\\vec{E}\\times\\vec{B}$ ในอากาศรอบนอก**!
+:::figure[em-faraday-rail-poynting|peach]
+**รูปที่ 2.5 (เรขาคณิตการไหลของพลังงานพอยน์ติงเข้าผิวข้างลวดตัวต้านทาน — Griffiths Ex. 8.1):** สนามไฟฟ้า $\\vec{E}$ ชี้ตามแกนลวด ($+\\hat{z}$) ขณะที่สนามแม่เหล็ก $\\vec{B}$ วนรอบลวด ($+\\hat{\\phi}$) ทำให้เวกเตอร์พอยน์ติง $\\vec{S} = \\frac{1}{\\mu_0}\\vec{E}\\times\\vec{B}$ พุ่งตั้งฉาก **เข้าด้านข้างลวด** ($-\\hat{r}$) โดยฟลักซ์รวมเท่ากับกำลังความร้อน $I^2 R$ พอดี!
+:::
 
-### 3. โมเมนตัมของคลื่นแม่เหล็กไฟฟ้าและความดันรังสี (Radiation Pressure)
-คลื่นแม่เหล็กไฟฟ้ามีความหนาแน่นโมเมนตัม $\\vec{g} = \\frac{\\vec{S}}{c^2}$ เมื่อตกกระทบตั้งฉากด้วยความเข้มเฉลี่ย $I = \\langle S \\rangle$:
-- ผิวดูดกลืนสมบูรณ์ (Black absorber): $P_{\\text{rad}} = \\frac{I}{c}$
-- ผิวสะท้อนสมบูรณ์ (Mirror): $P_{\\text{rad}} = \\frac{2I}{c}$ (และที่มุมตกกระทบ $\\theta$ จะได้ $P_{\\text{rad}} = \\frac{2I}{c}\\cos^2\\theta$)
+:::remark[ข้อสังเกต TPhO: ทำไมต้องมีกระแสกระจัด $I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt}$ และความดันรังสีมีแฟกเตอร์ 2?]
+1. หากขาดพจน์กระแสกระจัด การใส่ $\\vec{\\nabla}\\cdot$ บนกฎแอมแปร์จะได้ $\\vec{\\nabla}\\cdot\\vec{J} = 0$ ซึ่งขัดกับกฎอนุรักษ์ประจุ $\\vec{\\nabla}\\cdot\\vec{J} + \\frac{\\partial\\rho}{\\partial t} = 0$ และทำให้คำนวณสนามแม่เหล็กรอบตัวเก็บประจุที่กำลังชาร์จขัดแย้งกัน!
+2. คลื่นแม่เหล็กไฟฟ้าความเข้ม $I = \\langle S \\rangle$ พาโมเมนตัมต่อพื้นที่ต่อเวลา $I/c$ ดังนั้นผิวดูดกลืนสมบูรณ์รับความดันรังสี $P_{\\text{rad}} = I/c$ แต่ผิวสะท้อนสมบูรณ์ที่มุมตกกระทบ $\\theta$ กลับทิศโมเมนตัมตั้งฉาก $2\\cos\\theta$ และพื้นที่รับแสงกว้างขึ้น $1/\\cos\\theta$ จึงได้ $P_{\\text{rad}} = \\frac{2I}{c}\\cos^2\\theta$!
+:::
       `,
       derivations: [
         {
           id: 'deriv-tpho-poynting-resistor',
           topicId: 'tpho-electromagnetism',
-          titleTh: 'การพิสูจน์ว่าฟลักซ์พอยน์ติงพุ่งเข้าผิวข้างลวดตัวต้านทานเท่ากับกำลังความร้อน $I^2R$ พอดี (Griffiths Ex. 8.1)',
+          titleTh: 'การพิสูจน์ว่าฟลักซ์พอยน์ติงพุ่งเข้าผิวข้างลวดตัวต้านทานเท่ากับกำลังความร้อน $I^2R$ พอดี (เรขาคณิตทรงกระบอก + เวกเตอร์ — Griffiths Ex. 8.1)',
           objectiveTh: 'คำนวณ $\\oint \\vec{S}\\cdot d\\vec{A}$ รอบลวดทรงกระบอกรัศมี $a$ ยาว $L$ ความต้านทาน $R$ ที่มีกระแสคงตัว $I$ เพื่อยืนยันทฤษฎีบทพอยน์ติง',
+          proofStyle: 'dual',
+          diagramId: 'em-faraday-rail-poynting',
+          diagramCaptionTh: 'เรขาคณิต $\\hat{z}\\times\\hat{\\phi} = -\\hat{r}$ บนผิวข้างลวดทรงกระบอกพื้นที่ $2\\pi a L$',
           startingAssumptions: [
             {
               id: 'asm-poynt-1',

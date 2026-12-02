@@ -360,6 +360,24 @@ const FORMULA_DATABASE: FormulaItem[] = [
     noteTh: 'โพซิโทรเนียม ($\\mu = m_e/2$) มีพลังงานสถานะพื้น $-6.8\\,\\text{eV}$ และรัศมี $2a_0$',
   },
   {
+    nameTh: 'สมการจลนศาสตร์ 1 มิติ SUVAT (กราฟ v-t & แคลคูลัส)',
+    category: 'Kinematics',
+    latex: 'v = u + at, \\quad \\Delta x = \\frac{u+v}{2}t = ut + \\frac{1}{2}at^2, \\quad v^2 = u^2 + 2a\\Delta x',
+    noteTh: 'พิสูจน์ได้จากทั้งพื้นที่คางหมูใต้กราฟ $v$-$t$ (เรขาคณิต) และการอินทิเกรต $a = dv/dt = v\\,dv/dx$',
+  },
+  {
+    nameTh: 'กระบวนการอะเดียแบติก & อัตราส่วนความชันกราฟ P-V (Blundell Ch. 12.3)',
+    category: 'Fluids & Thermo',
+    latex: 'PV^\\gamma = \\text{const}, \\quad TV^{\\gamma-1} = \\text{const}, \\quad W_{\\text{ad}} = \\frac{P_1V_1 - P_2V_2}{\\gamma - 1}, \\quad \\frac{(dP/dV)_{\\text{ad}}}{(dP/dV)_{\\text{iso}}} = \\gamma',
+    noteTh: 'เกิดเมื่อ $\\delta Q = 0$ แบบผันกลับได้ ($C_V dT + PdV = 0$); เส้นอะเดียแบติกชันกว่าไอโซเทอร์มอล $\\gamma$ เท่าเสมอ',
+  },
+  {
+    nameTh: 'แรงระหว่างอนุภาคกระแส & กฎบิโอต์–ซาวาร์ต (สอวน. แม่เหล็กไฟฟ้า หน้า 155–156)',
+    category: 'Electricity & Magnetism',
+    latex: '\\delta^{(2)}\\vec{F}_{21} = I_2\\delta\\vec{l}_2 \\times \\delta\\vec{B}_1, \\qquad \\delta\\vec{B}_1 = \\frac{\\mu_0}{4\\pi}\\frac{I_1\\delta\\vec{l}_1 \\times \\hat{r}_{12}}{r_{12}^2}',
+    noteTh: 'สำหรับอนุภาคกระแสเดี่ยว $\\delta^{(2)}\\vec{F}_{21} \\neq -\\delta^{(2)}\\vec{F}_{12}$ แต่เมื่ออินทิเกรตรวมตลอดวงจรปิดจะได้ $\\vec{F}_{21} = -\\vec{F}_{12}$ เสมอ',
+  },
+  {
     nameTh: 'ถดถอยเชิงเส้น & ความคลาดเคลื่อนความชัน (TPhO Experimental Lab)',
     category: 'Camp 2 / TPhO',
     latex: '\\sigma_m = \\frac{s_y}{\\sqrt{\\sum(x_i - \\bar{x})^2}}, \\qquad \\sigma_f = \\sqrt{\\left(\\frac{\\partial f}{\\partial x}\\sigma_x\\right)^2 + \\left(\\frac{\\partial f}{\\partial y}\\sigma_y\\right)^2}',
@@ -412,7 +430,7 @@ export const FormulaSheetModal: React.FC<FormulaSheetModalProps> = ({ isOpen, on
                 ดัชนีสูตรและทฤษฎีบทสำคัญ (Index of Formulae & Theorems)
               </h2>
               <p className="text-xs text-[var(--ink-secondary)]">
-                สูตรหลักทางกลศาสตร์แคลคูลัสสำหรับ สอวน. ฟิสิกส์ ค่าย 1 และ 2
+                รวม {FORMULA_DATABASE.length} สูตรหลักครบทั้ง 3 เส้นทาง: พื้นฐานจลนศาสตร์ สอบเข้าค่าย 1 ค่าย 1–2 และ TPhO ระดับชาติ
               </p>
             </div>
           </div>

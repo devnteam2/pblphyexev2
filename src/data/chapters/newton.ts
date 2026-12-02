@@ -226,12 +226,21 @@ $$F_\\theta = m(r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})$$
       theoryMarkdownTh: `
 ในบทที่ 3 ของ *Kleppner & Kolenkow* เราขยายการใช้กฎของนิวตันจากจุดมวลเดี่ยวไปสู่ **ระบบมวลต่อเนื่อง (Continuous Systems)** เช่น เชือกหนัก เส้นลวดหมุน หรือเชือกพันรอบเสาหลัก:
 
-### วิธีวิเคราะห์ชิ้นส่วนมวลย่อย (Differential Mass Element $dm$):
-แทนที่จะมองทั้งเส้นพร้อมกัน ให้ตัดชิ้นส่วนเล็กๆ ความยาว $dr$ (หรือมุม $d\\theta$) ที่มีมวล:
-- เชือกตรงสม่ำเสมอ: $dm = \\lambda\\,dr = \\left(\\frac{M}{L}\\right)dr$
-- เชือกโค้งพาดบนเสากลมรัศมี $R$: ความยาวส่วนโค้ง $ds = R\\,d\\theta$
+:::definition[วิธีวิเคราะห์ชิ้นส่วนมวลย่อย (Differential Mass Element $dm$)]
+แทนที่จะมองทั้งเส้นพร้อมกัน ให้ตัดชิ้นส่วนเล็กๆ ความยาว $dr$ (หรือส่วนโค้ง $ds = R\\,d\\theta$) ที่มีมวล $dm = \\lambda\\,ds$ แล้วใช้การประมาณเรขาคณิตมุมเล็ก $\\sin(d\\theta/2) \\approx d\\theta/2$ และ $\\cos(d\\theta/2) \\approx 1$ เพื่อเปลี่ยนปัญหาเรขาคณิตเป็น **สมการเชิงอนุพันธ์อันดับหนึ่ง**
+:::
 
-โดยอาศัยการประมาณค่ามุมเล็ก $\\sin\\left(\\frac{d\\theta}{2}\\right) \\approx \\frac{d\\theta}{2}$ และ $\\cos\\left(\\frac{d\\theta}{2}\\right) \\approx 1$ เราสามารถเปลี่ยนปัญหาที่ซับซ้อนให้กลายเป็น **สมการเชิงอนุพันธ์อันดับหนึ่ง** แล้วอินทิเกรตตลอดความยาวเชือกได้ทันที
+:::figure[capstan-infinitesimal-slice|peach]
+รูปที่ 3.1 (ซ้าย) เชือกพันรอบเสาทรงกระบอกเป็นมุม $\\theta$ และ (ขวา) การขยายชิ้นส่วนเชือกเล็กมาก $ds = R\\,d\\theta$ แสดงแรงตึง $T$, $T+dT$, แรงตั้งฉาก $dN = T\\,d\\theta$ และแรงเสียดทาน $df = \\mu\\,dN$
+:::
+
+:::formula[(3.1)]
+$$dN = 2T\\sin\\left(\\frac{d\\theta}{2}\\right) \\approx T\\,d\\theta, \\qquad dT = \\mu\\,dN = \\mu T\\,d\\theta \\implies T_2 = T_1 e^{\\mu\\theta}$$
+:::
+
+:::remark[ข้อสังเกต: พลังทวีคูณแบบเอกซ์โพเนนเชียลไม่ขึ้นกับรัศมีเสา $R$!]
+รัศมี $R$ ของเสาตัดทิ้งหมดจากสมการแคปสแตน! ไม่ว่าจะพันเสาใหญ่หรือเสาเล็ก ถ้า $\\mu = 0.4$ และพันครบ $3$ รอบ ($\\theta = 6\\pi$) จะขยายแรงได้ถึง $e^{0.4\\times 6\\pi} \\approx 1{,}881$ เท่า — นี่คือเหตุผลที่กะลาสีคนเดียวผูกเรือยักษ์อยู่!
+:::
       `,
       derivations: [
         {
@@ -239,6 +248,7 @@ $$F_\\theta = m(r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})$$
           topicId: 'newton-constraints',
           titleTh: 'ตัวอย่าง K&K 3.6: การกระจายแรงตึงในเชือกสม่ำเสมอที่หมุนควง (Whirling Rope)',
           objectiveTh: 'คำนวณฟังก์ชันแรงตึงเชือก $T(r)$ ที่ระยะห่าง $r$ จากแกนหมุนในระนาบไร้น้ำหนัก',
+          proofStyle: 'calculus',
           startingAssumptions: [
             {
               id: 'asm-rope-1',
@@ -289,7 +299,10 @@ $$F_\\theta = m(r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})$$
           id: 'deriv-capstan-equation',
           topicId: 'newton-constraints',
           titleTh: 'โจทย์ K&K 3.12: สมการแคปสแตน (The Capstan Friction Equation $T_B = T_A e^{\\mu\\theta}$)',
-          objectiveTh: 'พิสูจน์ว่าเหตุใดการพันเชือกรอบเสาเพียงไม่กี่รอบจึงสามารถยึดเรือลำมหึมาไว้ได้ด้วยแรงดึงปลายเล็กน้อย',
+          objectiveTh: 'พิสูจน์ด้วยเรขาคณิตชิ้นส่วนโค้ง $d\\theta$ และสมการอนุพันธ์ว่าเหตุใดการพันเชือกรอบเสาจึงขยายแรงเสียดทานแบบเอกซ์โพเนนเชียล',
+          proofStyle: 'dual',
+          diagramId: 'capstan-infinitesimal-slice',
+          diagramTheme: 'peach',
           startingAssumptions: [
             {
               id: 'asm-cap-1',

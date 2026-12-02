@@ -101,26 +101,35 @@ $$\\vec{R}_{\\text{cm}} = \\frac{1}{M}\\int \\vec{r}\\,dm$$
       theoryMarkdownTh: `
 นี่คือหนึ่งในบทเรียนที่สำคัญและออกสอบบ่อยที่สุดของ *Kleppner & Kolenkow* (บทที่ 4.7–4.9):
 
-### คำเตือนอันตรายสูงสุด: อย่าเขียน $F = m\\dot{v} + v\\dot{m}$!
-กฎข้อที่ 2 ของนิวตัน $\\vec{F}_{\\text{ext}} = \\frac{d\\vec{P}}{dt}$ ใช้ได้เฉพาะกับ **ระบบปิด (Closed System)** ที่มีชุดอนุภาคเดิมตลอดเวลา!
-หากเราไปดิฟ $m(t)v(t)$ ตรงๆ จะได้สูตรผิดเพี้ยนและไม่สมมาตรกาลิเลโอ (ขึ้นกับความเร็วของผู้สังเกต!)
+:::remark[ข้อสังเกตอันตรายสูงสุด: ห้ามเขียน $F = m\\dot{v} + v\\dot{m}$ ในระบบเปิดเด็ดขาด!]
+กฎข้อที่ 2 ของนิวตัน $\\vec{F}_{\\text{ext}} = \\frac{d\\vec{P}}{dt}$ ใช้ได้เฉพาะกับ **ระบบปิด (Closed System)** ที่มีชุดอนุภาคเดิมตลอดเวลา! หากเราไปดิฟ $m(t)v(t)$ ตรงๆ จะได้สูตรผิดเพี้ยนและไม่สอดคล้องกับสัมพัทธภาพของกาลิเลโอ (คำตอบจะเปลี่ยนไปเมื่อเปลี่ยนความเร็วของผู้สังเกต!)
+:::
+
+:::figure[rocket-control-volume|sky]
+รูปที่ 4.1 ภาพเปรียบเทียบปริมาตรควบคุมของระบบปิด ณ เวลา $t$ (มวลรวม $m(t)$ วิ่งด้วย $v$) และเวลา $t + dt$ (หลังพ่นมวลไอเสีย $-dm$ ออกไปด้วยความเร็วเทียบแล็บ $v - u_{\\text{ex}}$)
+:::
+
+:::formula[(4.1)]
+$$M\\frac{dv}{dt} = F_{\\text{ext}} + u_{\\text{ex}}\\left(-\\frac{dM}{dt}\\right), \\qquad \\Delta v = u_{\\text{ex}}\\ln\\left(\\frac{M_0}{M_f}\\right) - g t_f$$
+:::
 
 ### วิธีที่ถูกต้องของ K&K (Closed-System Boundary Approach):
 1. เลือกระบบปิดซึ่งประกอบด้วย **มวลทั้งหมด ณ เวลา $t$** (รวมทั้งตัววัตถุและชิ้นส่วนมวล $\\Delta m$ ที่กำลังจะหลุดออกหรือจะเข้ามาเกาะ)
-2. คำนวณโมเมนตัมรวมก่อนและหลังช่วงเวลาสั้นๆ $\\Delta t$:
-   $$\\vec{P}(t + \\Delta t) - \\vec{P}(t) = \\vec{F}_{\\text{ext}}\\,\\Delta t$$
+2. คำนวณโมเมนตัมรวมก่อนและหลังช่วงเวลาสั้นๆ $\\Delta t$: $\\vec{P}(t + \\Delta t) - \\vec{P}(t) = \\vec{F}_{\\text{ext}}\\,\\Delta t$
 3. หารด้วย $\\Delta t$ แล้วให้ $\\Delta t \\to 0$ (ตัดเทอมอันดับสอง $\\Delta m\\,\\Delta v$)
 
 ### การประยุกต์กับกระแสโมเมนตัม (Momentum Flux — K&K Sec. 4.8):
-เมื่อสายน้ำหรืออนุภาคพุ่งชนกำแพง ด้วยฟลักซ์มวล (Mass Rate) $\\frac{dm}{dt} = \\rho A v$ แรงที่ต้องใช้ต้านการเปลี่ยนโมเมนตัมคือ:
-$$\\vec{F} = \\frac{d\\vec{P}}{dt} = \\frac{dm}{dt}\\,\\Delta \\vec{v}$$
+เมื่อสายน้ำหรืออนุภาคพุ่งชนกำแพง ด้วยฟลักซ์มวล (Mass Rate) $\\frac{dm}{dt} = \\rho A v$ แรงที่ต้องใช้ต้านการเปลี่ยนโมเมนตัมคือ $\\vec{F} = \\frac{d\\vec{P}}{dt} = \\frac{dm}{dt}\\,\\Delta \\vec{v}$
       `,
       derivations: [
         {
           id: 'deriv-rocket-equation',
           topicId: 'momentum-variable-mass',
           titleTh: 'ตัวอย่าง K&K 4.16–4.17: สมการจรวดของซิโอลคอฟสกีในสนามโน้มถ่วงสม่ำเสมอ',
-          objectiveTh: 'สร้างสมการจรวด $M\\frac{dv}{dt} = -u\\frac{dM}{dt} - Mg$ ด้วยวิธีระบบปิดจาก First Principles และอินทิเกรตหาความเร็วสุดท้าย',
+          objectiveTh: 'สร้างสมการจรวด $M\\frac{dv}{dt} = -u\\frac{dM}{dt} - Mg$ ด้วยแผนภาพระบบปิดจาก First Principles และอินทิเกรตหาความเร็วสุดท้าย',
+          proofStyle: 'dual',
+          diagramId: 'rocket-control-volume',
+          diagramTheme: 'sky',
           startingAssumptions: [
             {
               id: 'asm-rkt-1',

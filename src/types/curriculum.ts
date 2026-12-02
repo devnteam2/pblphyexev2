@@ -41,6 +41,9 @@ export interface IntermediateAnnotation {
   meaningTh: string;
 }
 
+export type ProofStyle = 'geometric' | 'calculus' | 'dual';
+export type TextbookFigureTheme = 'peach' | 'sky' | 'mint' | 'lavender';
+
 export interface DerivationStep {
   stepNumber: number;
   titleTh: string;               // e.g. "ตั้งสมการอนุพันธ์อันดับสอง"
@@ -49,6 +52,8 @@ export interface DerivationStep {
   mathOperationTh?: string;      // Specific technique (e.g. "คูณด้วย dx/dt ทั้งสองข้างเพื่อ integrate")
   intermediateAnnotations?: IntermediateAnnotation[];
   isCrucialLeap?: boolean;       // Highlights steps where students commonly stumble
+  diagramId?: string;            // Optional inline SVG textbook diagram for this step
+  diagramCaptionTh?: string;
 }
 
 export interface DerivationBlock {
@@ -56,6 +61,10 @@ export interface DerivationBlock {
   topicId: TopicId;
   titleTh: string;
   objectiveTh: string;
+  proofStyle?: ProofStyle;       // Distinguishes Geometric, Calculus/General, or Dual proofs
+  diagramId?: string;            // Optional main textbook figure illustrating proof geometry
+  diagramCaptionTh?: string;
+  diagramTheme?: TextbookFigureTheme;
   startingAssumptions: PhysicalAssumption[];
   steps: DerivationStep[];
   finalResultLatex: string;

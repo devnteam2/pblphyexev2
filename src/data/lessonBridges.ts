@@ -67,8 +67,27 @@ export interface ConceptBridge {
 
 export const LESSON_BRIDGES: Record<string, ConceptBridge> = {
   // =========================================================================
-  // PRE-CAMP 1 ENTRANCE EXAM TRACK (OFFICIAL ITEMS 1–28)
+  // PRE-CAMP 1 ENTRANCE EXAM TRACK (OFFICIAL ITEMS 1–28 + BASIC KINEMATICS)
   // =========================================================================
+  'pre-basic-kinematics-graphs': {
+    levelTag: 'ก้าวที่ 0 • พื้นฐานจลนศาสตร์ & กราฟการเคลื่อนที่ (Zero → POSN)',
+    basicLabelTh: 'ท่องสูตร SUVAT 4 สูตรแบบแยกชิ้นโดยไม่รู้ว่ามาจากกราฟอะไร',
+    basicFormulaLatex: 'v = u + at, \\quad s = ut + \\frac{1}{2}at^2',
+    advancedLabelTh: 'ความชัน = อนุพันธ์ • พื้นที่ใต้กราฟ = ปริพันธ์ (ใช้ได้แม้ a ไม่คงที่)',
+    advancedFormulaLatex: 'v = \\frac{dx}{dt}, \\quad a = \\frac{dv}{dt} = v\\frac{dv}{dx}, \\quad \\Delta x = \\int_{t_1}^{t_2} v(t)\\,dt',
+    whyItBreaksTh:
+      'นักเรียนที่ท่องแค่สูตร SUVAT จะไปต่อไม่ได้ทันทีเมื่อเจอโจทย์รถเร่งแล้วเบรกเป็นช่วงๆ หรือโจทย์ที่ให้กราฟ $v$-$t$ / $a$-$t$ แล้วถามระยะทางจริงเทียบกับการกระจัด!',
+    howItEvolvesTh:
+      'วาดกราฟ $v$-$t$ ให้เป็นนิสัย: ความชันคือความเร่ง $a$ และพื้นที่ใต้กราฟคือการกระจัด $\\Delta x$ รูปสี่เหลี่ยมคางหมูเพียงรูปเดียวสร้างสูตร SUVAT ได้ครบทั้ง 4 สมการ และเมื่อเส้นกราฟโค้งก็แค่เปลี่ยนพื้นที่เรขาคณิตเป็นอินทิกรัล $\\int v\\,dt$!',
+    everydayAnalogyTh:
+      'หน้าปัดเข็มความเร็วรถยนต์บอก $v(t)$ ส่วนเลขไมล์ระยะทางที่เพิ่มขึ้นเรื่อยๆ ก็คือ "พื้นที่สะสม" ใต้กราฟความเร็วของรถตลอดการเดินทาง!',
+    interactiveLabId: 'derivative-slope',
+    extraLabIds: ['integral-work'],
+    quickRecall: {
+      questionTh: 'โยนลูกบอลขึ้นแนวดิ่งจนถึงจุดสูงสุดแล้วตกกลับมาที่มือพอดี — บนกราฟ $v$-$t$ พื้นที่รวมของการกระจัดกับระยะทางต่างกันอย่างไร?',
+      answerTh: 'การกระจัดสุทธิ $\\Delta x = (+H) + (-H) = 0$ (พื้นที่เหนือแกนหักล้างใต้แกนพอดี) แต่ระยะทางจริง $S = |+H| + |-H| = 2H$!',
+    },
+  },
   'pre-units-newton-friction': {
     levelTag: 'เตรียมสอบเข้าค่าย 1 • ข้อ 1, 2, 5 (ไม่ต้องใช้แคลคูลัส)',
     basicLabelTh: 'ท่องจำสูตร F = ma และ f = μN แบบตายตัว',

@@ -42,6 +42,31 @@
   --academic-crimson: #991B1B;
   --academic-forest: #166534;
   --academic-amber: #B45309;
+
+  /* Authentic POSN Textbook Figure & Callout Palette (Light) */
+  --tb-peach-bg: #F6DFC5;
+  --tb-peach-border: #DFB78D;
+  --tb-sky-bg: #CBEAFB;
+  --tb-sky-border: #7BC2E6;
+  --tb-mint-bg: #D9F2E4;
+  --tb-mint-border: #82CAA4;
+  --tb-lavender-bg: #E7E2FA;
+  --tb-lavender-border: #ADA0E0;
+  --tb-formula-bg: #FAF7B9;
+  --tb-formula-border: #E0D676;
+  --tb-def-bg: #E3F3FC;
+  --tb-def-border: #69AED6;
+  --tb-remark-accent: #A21CAF;
+  --tb-remark-bg: #FDF2F8;
+  --tb-remark-border: #F0ABFC;
+  --tb-svg-ink: #1C1917;
+  --tb-svg-muted: #57534E;
+  --tb-svg-blue: #1D4ED8;
+  --tb-svg-red: #DC2626;
+  --tb-svg-green: #15803D;
+  --tb-svg-amber: #B45309;
+  --tb-svg-purple: #7E22CE;
+  --tb-svg-grid: rgba(28, 25, 23, 0.12);
 }
 
 .theme-blackboard {
@@ -61,6 +86,31 @@
   --academic-crimson: #F87171;
   --academic-forest: #4ADE80;
   --academic-amber: #FBBF24;
+
+  /* Authentic POSN Textbook Figure & Callout Palette (Dark Blackboard) */
+  --tb-peach-bg: #261D16;
+  --tb-peach-border: #61442B;
+  --tb-sky-bg: #112230;
+  --tb-sky-border: #2B5B7C;
+  --tb-mint-bg: #10241B;
+  --tb-mint-border: #286248;
+  --tb-lavender-bg: #1D182C;
+  --tb-lavender-border: #4D3F78;
+  --tb-formula-bg: #292513;
+  --tb-formula-border: #786927;
+  --tb-def-bg: #112233;
+  --tb-def-border: #2D6A94;
+  --tb-remark-accent: #F472B6;
+  --tb-remark-bg: #261421;
+  --tb-remark-border: #70265B;
+  --tb-svg-ink: #F2F0EB;
+  --tb-svg-muted: #94A3B8;
+  --tb-svg-blue: #60A5FA;
+  --tb-svg-red: #F87171;
+  --tb-svg-green: #4ADE80;
+  --tb-svg-amber: #FBBF24;
+  --tb-svg-purple: #C084FC;
+  --tb-svg-grid: rgba(242, 240, 235, 0.14);
 }
 
 body {

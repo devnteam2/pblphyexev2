@@ -8,20 +8,21 @@ A 100% free, open-access, mobile-first web learning platform for **Thailand POSN
 
 OpenPOSN bridges standard Thai high school physics and Olympiad-level first-principles reasoning without hiding behind superficial formula shortcuts:
 
-- **3-Level Drill-Down Navigation:** Browse chapters in the Table of Contents -> open a dedicated **Chapter Subsections Page** -> study individual lessons with interactive visual labs, step-by-step derivations, and Olympiad problems.
-- **Step-by-Step Derivation Engine:** Calculus and algebraic derivations broken into bite-sized steps with collapsible **Physical Intuition**, **Math Technique**, and **Guided Step-by-Step** controls.
+- **3-Level Drill-Down Navigation:** Browse chapters in the Table of Contents -> open a dedicated **Chapter Subsections Page** -> study individual lessons with illustrated POSN textbook figures, interactive visual labs, step-by-step proofs, and Olympiad problems.
+- **Illustrated POSN Textbook Experience:** **36 custom vector SVG figures & graphs** (`peach`, `sky`, `mint`, `lavender` frames with mobile tap-to-zoom lightbox), blue bordered definition boxes, warm yellow Master Formula Boxes with equation numbers, and magenta `ข้อสังเกต` remark callouts modeled directly after official Thai POSN textbooks.
+- **Dual Guided Proof Engine (Geometric + General Calculus):** Every chapter teaches both visual/geometric proofs and general algebraic/calculus proofs (from 1D SUVAT graphs & Adiabatic $PV^\gamma$ molecular/slope proofs to Current Elements Biot–Savart, Method of Images, and Lagrangian variations) with one-tap **"เปิดคำอธิบายทุกขั้น"** expansion.
 - **3-Tier Scaffolded POSN Problems:** Every practice problem includes progressive hints (*Physical Model -> Governing Equations -> Mathematical Trick*), complete worked solutions, and self-verification MCQ checks.
-- **Study Companion & Formula Sheet:** Resume next unstudied lessons, review key concepts with the `QuickReviewDeck` flashcards, bookmark derivations offline (IndexedDB / `zustand`), and browse the searchable 44-formula quick reference modal.
+- **Study Companion & Formula Sheet:** Resume next unstudied lessons, review key concepts with the `QuickReviewDeck` flashcards, bookmark derivations offline (IndexedDB / `zustand`), and browse the searchable **59-formula** quick reference modal.
 
 ---
 
-## Tri-Track Curriculum (v2)
+## Tri-Track Curriculum (v2 — Illustrated Textbook Edition)
 
-**Total Platform Coverage:** 19 Chapters • 54 Lessons • 60+ Step-by-Step Derivations • 61 Scaffolded Problems • 46 Interactive Physics Labs
+**Total Platform Coverage:** 19 Chapters • 55 Lessons • 36 Illustrated Textbook Figures & Graphs • 74 Guided Derivations (Geometric + Calculus) • 62 Scaffolded Problems • 46 Interactive Physics Labs
 
-### Track 1: Pre-Camp 1 Entrance (`pre-camp-1`)
-Covers all **28 official POSN Camp 1 Entrance Exam syllabus items** + Waves/Sound using intuitive visual physics and algebra:
-- **5 Chapters • 16 Lessons** (`pre-mechanics`, `pre-fluids-thermo`, `pre-em`, `pre-optics`, `pre-waves`)
+### Track 1: Basic Kinematics -> Pre-Camp 1 Entrance (`pre-camp-1`)
+Starts from **Basic 1D Kinematics & Motion Graphs** (`pre-basic-kinematics-graphs`, Physics Meerkat & POSN style) and covers all **28 official POSN Camp 1 Entrance Exam syllabus items** + Waves/Sound with full geometric + general proofs:
+- **5 Chapters • 17 Lessons** (`pre-mechanics`, `pre-fluids-thermo`, `pre-em`, `pre-optics`, `pre-waves`)
 
 ### Track 2: Camp 1 -> Camp 2 Calculus Mechanics (`camp-1-2`)
 Full calculus-based Olympiad mechanics modeled after POSN Camp 1–2 curricula and Kleppner & Kolenkow (*An Introduction to Mechanics*):

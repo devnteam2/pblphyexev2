@@ -4,6 +4,8 @@
 import React, { useMemo } from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { TextbookFigureFrame } from '@/components/textbook/TextbookFigureFrame';
+import { TextbookFigureTheme } from '@/types/curriculum';
 
 interface LatexRendererProps {
   math: string;
@@ -227,13 +229,20 @@ type MarkdownBlock =
   | { type: 'hr' }
   | { type: 'blockquote'; lines: string[] }
   | { type: 'math'; math: string }
+  | { type: 'figure'; diagramId: string; theme?: TextbookFigureTheme; caption: string }
+  | { type: 'definition'; title?: string; lines: string[] }
+  | { type: 'formula'; eqNumber?: string; mathLines: string[]; noteLines: string[] }
+  | { type: 'remark'; title: string; lines: string[] }
   | { type: 'ul'; items: { indent: number; text: string }[] }
   | { type: 'ol'; items: { num?: number; text: string; extraMath?: string[] }[] }
   | { type: 'paragraph'; text: string; hasDisplayMath: boolean };
 
+const VALID_THEMES = new Set<string>(['peach', 'sky', 'mint', 'lavender']);
+
 /**
  * Renders structured academic monograph theory markdown cleanly with Computer Modern + Noto Serif Thai
- * typography, headings, callouts, ordered/unordered lists, and full KaTeX support.
+ * typography, headings, callouts, POSN textbook figure frames, yellow numbered formula boxes,
+ * blue definition cards, magenta remark boxes, ordered/unordered lists, and full KaTeX support.
  */
 export const AcademicMarkdown: React.FC<AcademicMarkdownProps> = ({ content, className = '' }) => {
   const blocks = useMemo(() => {
@@ -248,6 +257,95 @@ export const AcademicMarkdown: React.FC<AcademicMarkdownProps> = ({ content, cla
       if (!trimmed) {
         i++;
         continue;
+      }
+
+      // POSN Textbook custom blocks: :::figure[id|theme], :::definition[title], :::formula[(X.Y)], :::remark[title]
+      if (trimmed.startsWith(':::')) {
+        // Single-line :::figure[id|theme] Caption :::
+        const singleFig = trimmed.match(/^:::figure\[([^\]]+)\]\s*(.*?)\s*:::$/);
+        if (singleFig) {
+          const [rawId, rawTheme] = singleFig[1].split('|').map((s) => s.trim());
+          result.push({
+            type: 'figure',
+            diagramId: rawId,
+            theme: rawTheme && VALID_THEMES.has(rawTheme) ? (rawTheme as TextbookFigureTheme) : undefined,
+            caption: singleFig[2].trim(),
+          });
+          i++;
+          continue;
+        }
+
+        const openMatch = trimmed.match(/^:::(figure|definition|formula|remark)(?:\[([^\]]*)\])?\s*(.*)$/);
+        if (openMatch) {
+          const kind = openMatch[1];
+          const arg = (openMatch[2] || '').trim();
+          const inlineTail = (openMatch[3] || '').trim();
+          const bodyLines: string[] = [];
+          if (inlineTail && inlineTail !== ':::') {
+            if (inlineTail.endsWith(':::')) {
+              bodyLines.push(inlineTail.slice(0, -3).trim());
+              i++;
+            } else {
+              bodyLines.push(inlineTail);
+              i++;
+              while (i < lines.length && lines[i].trim() !== ':::') {
+                bodyLines.push(lines[i].trim());
+                i++;
+              }
+              if (i < lines.length && lines[i].trim() === ':::') i++;
+            }
+          } else {
+            i++;
+            while (i < lines.length && lines[i].trim() !== ':::') {
+              bodyLines.push(lines[i].trim());
+              i++;
+            }
+            if (i < lines.length && lines[i].trim() === ':::') i++;
+          }
+
+          if (kind === 'figure') {
+            const [rawId, rawTheme] = arg.split('|').map((s) => s.trim());
+            result.push({
+              type: 'figure',
+              diagramId: rawId,
+              theme: rawTheme && VALID_THEMES.has(rawTheme) ? (rawTheme as TextbookFigureTheme) : undefined,
+              caption: bodyLines.filter(Boolean).join(' ').trim(),
+            });
+          } else if (kind === 'definition') {
+            result.push({
+              type: 'definition',
+              title: arg || undefined,
+              lines: bodyLines.filter(Boolean),
+            });
+          } else if (kind === 'formula') {
+            const mathLines: string[] = [];
+            const noteLines: string[] = [];
+            bodyLines.filter(Boolean).forEach((ln) => {
+              if (ln.startsWith('$$') && ln.endsWith('$$') && ln.length > 4) {
+                mathLines.push(ln.slice(2, -2).trim());
+              } else if (ln.startsWith('note:')) {
+                noteLines.push(ln.slice(5).trim());
+              } else if (mathLines.length === 0 && !ln.includes('$')) {
+                mathLines.push(ln);
+              } else {
+                noteLines.push(ln);
+              }
+            });
+            result.push({
+              type: 'formula',
+              eqNumber: arg || undefined,
+              mathLines,
+              noteLines,
+            });
+          } else if (kind === 'remark') {
+            result.push({
+              type: 'remark',
+              title: arg || 'ข้อสังเกต',
+              lines: bodyLines.filter(Boolean),
+            });
+          }
+          continue;
+        }
       }
 
       // Horizontal rule
@@ -362,6 +460,7 @@ export const AcademicMarkdown: React.FC<AcademicMarkdownProps> = ({ content, cla
         const curTrim = curRaw.trim();
         if (
           !curTrim ||
+          curTrim.startsWith(':::') ||
           /^---+$/.test(curTrim) ||
           curTrim.startsWith('### ') ||
           curTrim.startsWith('#### ') ||
@@ -392,6 +491,90 @@ export const AcademicMarkdown: React.FC<AcademicMarkdownProps> = ({ content, cla
     <div className={`space-y-3 font-serif text-sm md:text-base text-[var(--ink-primary)] ${className}`}>
       {blocks.map((block, idx) => {
         switch (block.type) {
+          case 'figure':
+            return (
+              <TextbookFigureFrame
+                key={idx}
+                diagramId={block.diagramId}
+                theme={block.theme}
+                caption={block.caption ? <FormattedMathText text={block.caption} /> : undefined}
+              />
+            );
+          case 'definition':
+            return (
+              <div
+                key={idx}
+                className="my-3.5 px-4 py-3 rounded-md border bg-[var(--tb-def-bg)] border-[var(--tb-def-border)] text-xs sm:text-sm md:text-[15px] text-[var(--ink-primary)] shadow-2xs"
+              >
+                {block.title && (
+                  <div className="font-serif text-xs sm:text-sm font-bold text-sky-900 dark:text-sky-200 mb-1.5">
+                    <FormattedMathText text={block.title} />
+                  </div>
+                )}
+                <div className="space-y-1 leading-relaxed">
+                  {block.lines.map((ln, lIdx) => (
+                    <div key={lIdx}>
+                      <FormattedMathText text={ln} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          case 'formula':
+            return (
+              <div
+                key={idx}
+                className="my-4 px-4 sm:px-5 py-3.5 rounded-md border bg-[var(--tb-formula-bg)] border-[var(--tb-formula-border)] text-[var(--ink-primary)] shadow-2xs"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <div className="flex-1 overflow-x-auto space-y-1 text-center">
+                    {block.mathLines.map((m, mIdx) => (
+                      <LatexRenderer
+                        key={mIdx}
+                        math={m}
+                        displayMode={true}
+                        className="!bg-transparent !border-0 !shadow-none !my-0.5 !py-1 !px-1"
+                      />
+                    ))}
+                  </div>
+                  {block.eqNumber && (
+                    <div className="shrink-0 flex items-center justify-end gap-1.5 font-serif text-xs sm:text-sm text-[var(--ink-secondary)]">
+                      <span className="hidden sm:inline tracking-widest opacity-55">........</span>
+                      <span className="font-mono font-bold text-[var(--ink-primary)]">{block.eqNumber}</span>
+                    </div>
+                  )}
+                </div>
+                {block.noteLines.length > 0 && (
+                  <div className="mt-2 pt-2 border-t border-amber-700/15 dark:border-amber-300/15 text-xs text-[var(--ink-secondary)] space-y-1 text-left">
+                    {block.noteLines.map((ln, nIdx) => (
+                      <div key={nIdx}>
+                        <FormattedMathText text={ln} />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          case 'remark':
+            return (
+              <div
+                key={idx}
+                className="my-3.5 px-4 py-3 rounded-md border-l-4 border border-[var(--tb-remark-border)] bg-[var(--tb-remark-bg)] text-xs sm:text-sm md:text-[15px] text-[var(--ink-primary)] space-y-1.5"
+                style={{ borderLeftColor: 'var(--tb-remark-accent)' }}
+              >
+                <div
+                  className="font-serif font-bold text-sm md:text-base tracking-tight"
+                  style={{ color: 'var(--tb-remark-accent)' }}
+                >
+                  <FormattedMathText text={block.title} />
+                </div>
+                {block.lines.map((ln, lIdx) => (
+                  <div key={lIdx} className="leading-relaxed">
+                    <FormattedMathText text={ln} />
+                  </div>
+                ))}
+              </div>
+            );
           case 'hr':
             return <hr key={idx} className="border-t border-[var(--hairline-border)] my-5" />;
           case 'h3':

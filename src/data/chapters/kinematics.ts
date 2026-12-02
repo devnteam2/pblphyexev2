@@ -34,18 +34,29 @@ $$\\vec{r}(t) = \\vec{r}_0 + \\int_{t_0}^{t} \\vec{v}(t')\\,dt'$$
 ### 2. เทคนิคเปลี่ยนตัวแปรเมื่อความเร่งขึ้นกับตำแหน่งหรือความเร็ว
 - **เมื่อทราบ $a(x)$:** ใช้กฎลูกโซ่ (Chain Rule) กำจัดตัวแปรเวลา $t$:
 $$a = \\frac{dv}{dt} = \\frac{dv}{dx}\\frac{dx}{dt} = v\\frac{dv}{dx} \\implies \\int_{v_0}^{v} v'\\,dv' = \\int_{x_0}^{x} a(x')\\,dx'$$
-- **เมื่อทราบ $a(v)$ (เช่น แรงต้านของไหล $F = -bv$ หรือ $-cv^2$):** แยกตัวแปรเพื่อหา $v(t)$ ก่อน:
-$$\\int_{v_0}^{v} \\frac{dv'}{a(v')} = \\int_{0}^{t} dt'$$
-และหากต้องการระยะทาง $x(v)$ โดยไม่ผ่านตัวแปร $t$ ให้ใช้ $\\frac{v\\,dv}{a(v)} = dx$ โดยตรง
+- **เมื่อทราบ $a(v)$ (เช่น แรงต้านของไหล $F = -bv$ หรือ $-cv^2$):** แยกตัวแปรเพื่อหา $v(t)$ ก่อน: $\\int_{v_0}^{v} \\frac{dv'}{a(v')} = \\int_{0}^{t} dt'$
 
-> **ข้อควรระวัง (K&K Physical Sanity Check):** ตรวจสอบผลลัพธ์ที่ได้ในลิมิตเวลาสั้น ($t \\to 0$ โดยกระจาย Taylor $e^{-\\alpha t} \\approx 1 - \\alpha t$) เพื่อยืนยันว่าลดรูปกลับสู่กรณีไร้แรงต้าน และตรวจสอบลิมิตเวลานาน ($t \\to \\infty$) เพื่อหาค่าเข้าสู่สมดุล (Terminal Behavior)
+:::figure[drag-vt-exponential-graph|mint]
+รูปที่ 2.1 กราฟความเร็วภายใต้แรงต้านอากาศเชิงเส้น $v(t) = v_t(1 - e^{-t/\\tau})$ — สังเกตความหมายเชิงเรขาคณิตของค่าคงตัวเวลา $\\tau = m/b$ คือจุดที่เส้นสัมผัสเริ่มต้น $v = gt$ ตัดกับเส้นกำกับความเร็วปลายสุด $v_t = mg/b$ พอดี!
+:::
+
+:::formula[(2.1)]
+$$v(t) = v_t\\left(1 - e^{-t/\\tau}\\right), \\qquad v_t = \\frac{mg}{b}, \\qquad \\tau = \\frac{m}{b}$$
+:::
+
+:::remark[ข้อสังเกต (K&K Physical Sanity Check)]
+ตรวจสอบผลลัพธ์ที่ได้ในลิมิตเวลาสั้น ($t \\ll \\tau$ โดยกระจาย Taylor $e^{-t/\\tau} \\approx 1 - t/\\tau \\implies v \\approx gt$) เพื่อยืนยันว่าลดรูปกลับสู่กรณีไร้แรงต้าน และลิมิตเวลานาน ($t \\to \\infty \\implies v \\to v_t$)!
+:::
       `,
       derivations: [
         {
           id: 'deriv-terminal-velocity-drag',
           topicId: 'kinematics-calculus',
           titleTh: 'การพิสูจน์ $v(t)$ ของอนุภาคตกอิสระภายใต้แรงต้านอากาศเชิงเส้น $F_{drag} = -bv$',
-          objectiveTh: 'แก้สมการเชิงอนุพันธ์อันดับหนึ่งเพื่อหาฟังก์ชันความเร็วตามเวลา $v(t)$ ความเร็วปลายสุด $v_t$ และตรวจสอบลิมิต $t \\ll \\tau$',
+          objectiveTh: 'แก้สมการเชิงอนุพันธ์อันดับหนึ่งเพื่อหาฟังก์ชันความเร็วตามเวลา $v(t)$ ความเร็วปลายสุด $v_t$ และตรวจสอบเรขาคณิตเส้นสัมผัสลิมิต $t \\ll \\tau$',
+          proofStyle: 'dual',
+          diagramId: 'drag-vt-exponential-graph',
+          diagramTheme: 'mint',
           startingAssumptions: [
             {
               id: 'asm-drag-1',
@@ -109,37 +120,44 @@ $$\\int_{v_0}^{v} \\frac{dv'}{a(v')} = \\int_{0}^{t} dt'$$
       order: 2,
       titleTh: '2.2 เวกเตอร์ที่หมุนได้และจลนศาสตร์ในพิกัดเชิงขั้ว (Plane Polar Kinematics)',
       summaryTh:
-        'อนุพันธ์ของเวกเตอร์ฐาน r-hat และ theta-hat สูตรความเร็วและความเร่งเต็มรูปในพิกัดเชิงขั้ว พร้อมเหตุผลว่าทำไม v_r ไม่เท่ากับอินทิกรัลของ a_r',
+        'พิสูจน์อนุพันธ์ของเวกเตอร์ฐาน r-hat และ theta-hat ทั้งเชิงเรขาคณิตวงกลมหนึ่งหน่วยและเชิงแคลคูลัส พร้อมสูตรความเร่งเต็มรูปในพิกัดเชิงขั้ว',
       readTimeMinutes: 22,
       theoryMarkdownTh: `
 ในพิกัดคาร์ทีเซียน เวกเตอร์ฐาน $(\\hat{i}, \\hat{j})$ มีทิศทางคงที่ตลอดกาล แต่ในปัญหาการหมุน โคจร หรือวัตถุบนรางโค้ง เวกเตอร์ฐานของ **ระบบพิกัดเชิงขั้วระนาบ (Plane Polar Coordinates)** $(\\hat{r}, \\hat{\\theta})$ จะเปลี่ยนทิศทางตามมุม $\\theta(t)$ ของอนุภาคอยู่ตลอดเวลา:
 
-$$\\hat{r} = \\cos\\theta\\,\\hat{i} + \\sin\\theta\\,\\hat{j}$$
-$$\\hat{\\theta} = -\\sin\\theta\\,\\hat{i} + \\cos\\theta\\,\\hat{j}$$
+:::definition[เวกเตอร์ฐานพิกัดเชิงขั้วและกฎการหมุน]
+$$\\hat{r} = \\cos\\theta\\,\\hat{i} + \\sin\\theta\\,\\hat{j}, \\qquad \\hat{\\theta} = -\\sin\\theta\\,\\hat{i} + \\cos\\theta\\,\\hat{j}$$
+เมื่อมุมหมุนไป $d\\theta$ บนวงกลมหนึ่งหน่วย ปลายลูกศรของ $\\hat{r}$ กวาดส่วนโค้งยาว $(1)\\,d\\theta$ ในทิศ $+\\hat{\\theta}$ ส่วนปลายลูกศรของ $\\hat{\\theta}$ กวาดส่วนโค้งยาว $(1)\\,d\\theta$ ในทิศ $-\\hat{r}$!
+:::
 
-### 1. กฎทองของการหาอนุพันธ์เวกเตอร์ที่ขนาดคงที่ (Rotating Unit Vectors)
-เวกเตอร์ที่มีขนาดคงที่ $A$ แต่หมุนไปด้วยอัตราเร็วเชิงมุม $\\dot{\\theta}$ จะมีอนุพันธ์เทียบเวลาตั้งฉากกับตัวมันเองในทิศที่มุม $\\theta$ เพิ่มขึ้น:
+:::figure[polar-unit-vectors-geom|peach]
+รูปที่ 2.2 (ซ้าย) เวกเตอร์ฐาน $(\\hat{r}, \\hat{\\theta})$ ณ ตำแหน่งอนุภาค และ (ขวา) การพิสูจน์เชิงเรขาคณิตบนวงกลมหนึ่งหน่วยว่า $d\\hat{r} = d\\theta\\,\\hat{\\theta}$ และ $d\\hat{\\theta} = -d\\theta\\,\\hat{r}$
+:::
 
+### 1. ความเร็วและความเร่งในพิกัดเชิงขั้ว (K&K Eq. 1.24 & 1.26)
+:::formula[(2.2)]
 $$\\frac{d\\hat{r}}{dt} = \\dot{\\theta}\\,\\hat{\\theta}, \\qquad \\frac{d\\hat{\\theta}}{dt} = -\\dot{\\theta}\\,\\hat{r}$$
-
-### 2. ความเร็วและความเร่งในพิกัดเชิงขั้ว (K&K Eq. 1.24 & 1.26)
-จากการดิฟเวกเตอร์ตำแหน่ง $\\vec{r} = r\\hat{r}$ ด้วยกฎผลคูณ (Product Rule):
-$$\\vec{v} = \\dot{r}\\,\\hat{r} + r\\dot{\\theta}\\,\\hat{\\theta}$$
-$$\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\,\\hat{r} + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\,\\hat{\\theta}$$
+$$\\vec{v} = \\dot{r}\\,\\hat{r} + r\\dot{\\theta}\\,\\hat{\\theta}, \\qquad \\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\,\\hat{r} + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\,\\hat{\\theta}$$
+:::
 
 #### ความหมายทางกายภาพของแต่ละเทอม (Physical Interpretation):
 - **$-r\\dot{\\theta}^2\\hat{r}$ (Centripetal Acceleration):** เกิดจากการที่เวกเตอร์ความเร็วเชิงเส้น $r\\dot{\\theta}\\hat{\\theta}$ หมุนเบนเข้าหาจุดศูนย์กลาง
 - **$r\\ddot{\\theta}\\hat{\\theta}$ (Angular Acceleration Term):** เกิดจากการเปลี่ยนแปลงขนาดของอัตราเร็วเชิงมุม $\\dot{\\theta}$
 - **$2\\dot{r}\\dot{\\theta}\\hat{\\theta}$ (Coriolis Acceleration):** เกิดจาก **2 เหตุผลพร้อมกัน** อย่างละครึ่ง: (1) การที่อนุภาคขยับออกไปที่รัศมีไกลขึ้นทำให้ความเร็วตามแนว $\\hat{\\theta}$ เพิ่มขึ้น ($\\dot{r}\\dot{\\theta}$), และ (2) การที่เวกเตอร์ความเร็วแนวรัศมี $\\dot{r}\\hat{r}$ หมุนเปลี่ยนทิศเข้าไปตามแนว $\\hat{\\theta}$ ($\\dot{r}\\dot{\\theta}$)
 
-> **คำเตือนสำคัญของ K&K (Why $v_r \\neq \\int a_r\\,dt$):** ในพิกัดเชิงขั้ว $v_r = \\dot{r}$ **ไม่ใช่** $\\int a_r\\,dt$! เพราะ $a_r = \\ddot{r} - r\\dot{\\theta}^2$ มีเทอมสู่ศูนย์กลางรวมอยู่ด้วย การอินทิเกรต $a_r$ โดยตรงเป็นความผิดพลาดคลาสสิกในการสอบ สอวน.
+:::remark[ข้อสังเกตสำคัญของ K&K: ทำไม $v_r \\neq \\int a_r\\,dt$?]
+ในพิกัดเชิงขั้ว $v_r = \\dot{r}$ **ไม่ใช่** $\\int a_r\\,dt$! เพราะ $a_r = \\ddot{r} - r\\dot{\\theta}^2$ มีเทอมสู่ศูนย์กลางรวมอยู่ด้วย การอินทิเกรต $a_r$ โดยตรงเป็นความผิดพลาดคลาสสิกในการสอบ สอวน.
+:::
       `,
       derivations: [
         {
           id: 'deriv-polar-kinematics',
           topicId: 'kinematics-calculus',
           titleTh: 'การพิสูจน์เวกเตอร์ความเร็วและความเร่งในพิกัดเชิงขั้ว $\\vec{a} = (\\ddot{r} - r\\dot{\\theta}^2)\\hat{r} + (r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta})\\hat{\\theta}$',
-          objectiveTh: 'สร้างสมการจลนศาสตร์ 2 มิติในพิกัดเชิงขั้วจากการหาอนุพันธ์ของเวกเตอร์ฐาน $\\hat{r}$ และ $\\hat{\\theta}$ ตั้งแต่ต้น',
+          objectiveTh: 'สร้างสมการจลนศาสตร์ 2 มิติในพิกัดเชิงขั้วทั้งจากเรขาคณิตวงกลมหนึ่งหน่วยและการหาอนุพันธ์ในพิกัดคาร์ทีเซียน',
+          proofStyle: 'dual',
+          diagramId: 'polar-unit-vectors-geom',
+          diagramTheme: 'peach',
           startingAssumptions: [
             {
               id: 'asm-polkin-1',

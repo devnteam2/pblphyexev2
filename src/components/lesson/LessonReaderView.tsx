@@ -171,10 +171,15 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
       {/* Concept Bridge Section: Basic -> POSN First Principles + Interactive Micro-Lab */}
       <ConceptBridgeCard key={lesson.slug} bridge={bridge} />
 
-      {/* Theory Narrative Section (Typeset like a printed paper) */}
+      {/* Theory Narrative Section (Typeset like a printed POSN textbook) */}
       <section className="rounded-lg border border-[var(--hairline-border)] bg-[var(--surface-card)] p-5 sm:p-6 md:p-8 shadow-2xs">
-        <div className="text-xs font-mono font-bold uppercase tracking-wider text-stone-500 pb-2 mb-4 border-b border-[var(--hairline-border)]">
-          § 1. Theoretical Foundations (หลักการทฤษฎีและสมการตั้งต้น)
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-4 border-b border-[var(--hairline-border)]">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-stone-500">
+            § 1. Theoretical Foundations (หลักการทฤษฎี ภาพประกอบ และสมการตั้งต้น)
+          </span>
+          <span className="text-[11px] font-serif text-[var(--ink-tertiary)]">
+            แตะที่รูปประกอบหรือกราฟเพื่อขยายเต็มจอ
+          </span>
         </div>
         <AcademicMarkdown content={lesson.theoryMarkdownTh} />
       </section>
@@ -184,13 +189,13 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
         <section className="space-y-4 pt-4 border-t border-[var(--hairline-border)]">
           <div>
             <span className="font-mono text-xs font-bold text-stone-500 uppercase tracking-wider">
-              § 2. Step-by-Step Derivations
+              § 2. Step-by-Step Guided Proofs (Geometric &amp; General)
             </span>
             <h2 className="text-lg md:text-xl font-bold text-[var(--ink-primary)] mt-1">
-              การพิสูจน์แคลคูลัสแบบ First Principles
+              การพิสูจน์แบบ First Principles (เรขาคณิต + แคลคูลัสทั่วไป)
             </h2>
             <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
-              กดปุ่ม &quot;Physical Intuition&quot; หรือ &quot;Calculus Technique&quot; ในแต่ละขั้นตอนเพื่อดูเหตุผลเบื้องหลังสมการ
+              กด &quot;เปิดคำอธิบายทุกขั้น&quot; หรือแตะปุ่ม &quot;Physical Intuition&quot; / &quot;Math Technique&quot; ในแต่ละขั้นเพื่อเข้าใจที่มาของสมการทุกบรรทัด
             </p>
           </div>
 
