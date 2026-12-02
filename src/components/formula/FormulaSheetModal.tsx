@@ -292,6 +292,79 @@ const FORMULA_DATABASE: FormulaItem[] = [
     latex: 'n_1\\sin\\theta_1 = n_2\\sin\\theta_2, \\qquad \\tan\\theta_B = \\frac{n_2}{n_1}',
     noteTh: 'มุมบริวสเตอร์ $\\theta_B$ เกิดเมื่อรังสีสะท้อนตั้งฉากกับรังสีหักเห ($\\theta_B + \\theta_2 = 90^\\circ$)',
   },
+  // --- Track 3: Camp 2 → TPhO National Olympiad ---
+  {
+    nameTh: 'สมการออยเลอร์–ลากรานจ์ & แฮมิลโทเนียน (Morin Ch. 6)',
+    category: 'Camp 2 / TPhO',
+    latex: '\\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial \\dot{q}_i}\\right) - \\frac{\\partial L}{\\partial q_i} = 0, \\qquad H = \\sum_i \\dot{q}_i \\frac{\\partial L}{\\partial \\dot{q}_i} - L',
+    noteTh: 'พิกัดวงจร ($\\partial L/\\partial q_i = 0$) ให้อนุรักษ์ $p_i = \\partial L/\\partial\\dot{q}_i$; ถ้า $\\partial L/\\partial t = 0$ จะอนุรักษ์ $H$',
+  },
+  {
+    nameTh: 'เมทริกซ์โหมดปกติและสมการออยเลอร์ 3 มิติ (Morin Ch. 6.7 & 9)',
+    category: 'Camp 2 / TPhO',
+    latex: '\\det(\\mathbf{V} - \\omega^2\\mathbf{T}) = 0, \\qquad I_1\\dot{\\omega}_1 - (I_2 - I_3)\\omega_2\\omega_3 = \\tau_1',
+    noteTh: 'หมุนอิสระรอบแกนกลาง ($I_1 < I_2 < I_3$) ไม่เสถียร (Dzhanibekov / Tennis Racket Effect)',
+  },
+  {
+    nameTh: 'ความดันยัง–ลาปลาซ & กฎปัวซีย์ (Continuum)',
+    category: 'Camp 2 / TPhO',
+    latex: '\\Delta P = \\gamma\\left(\\frac{1}{R_1} + \\frac{1}{R_2}\\right), \\qquad Q = \\frac{\\pi R^4 \\Delta P}{8\\eta L}',
+    noteTh: 'ฟองสบู่ในอากาศมี 2 ผิว ($4\\gamma/R$); ท่อหนืดมีอัตราการไหล $Q \\propto R^4$',
+  },
+  {
+    nameTh: 'วิธีประจุภาพทรงกลม & ความดันไฟฟ้าสถิต (Griffiths Ch. 2–3)',
+    category: 'Camp 2 / TPhO',
+    latex: 'q\' = -\\frac{R}{a}q, \\; b = \\frac{R^2}{a}, \\qquad P_{\\text{elec}} = \\frac{\\sigma^2}{2\\varepsilon_0}',
+    noteTh: 'ทรงกลมตัวนำเป็นกลางเพิ่มประจุภาพ $+\\frac{R}{a}q$ ที่จุดศูนย์กลาง; พลังงานระนาบภาพคือครึ่งหนึ่งของคู่ประจุอิสระ',
+  },
+  {
+    nameTh: 'แรงดูดไดอิเล็กทริก & ความเร็วดริฟต์สนามไขว้ E×B (Griffiths Ch. 4–5)',
+    category: 'Camp 2 / TPhO',
+    latex: 'F\\big|_V = +\\frac{1}{2}V^2\\frac{dC}{dx}, \\qquad \\vec{v}_d = \\frac{\\vec{E}\\times\\vec{B}}{B^2}',
+    noteTh: 'ดริฟต์ $\\vec{E}\\times\\vec{B}$ ไม่ขึ้นกับประจุและมวล; ที่ $V$ คงที่แบตเตอรี่จ่ายงาน $2\\,dU$',
+  },
+  {
+    nameTh: 'สมการแมกซ์เวลล์ เวกเตอร์พอยน์ติง & ความดันรังสี (Griffiths Ch. 7–9)',
+    category: 'Camp 2 / TPhO',
+    latex: '\\vec{\\nabla}\\times\\vec{B} = \\mu_0\\vec{J} + \\mu_0\\varepsilon_0\\frac{\\partial\\vec{E}}{\\partial t}, \\quad \\vec{S} = \\frac{1}{\\mu_0}\\vec{E}\\times\\vec{B}, \\quad P_{\\text{rad}} = \\frac{2I}{c}',
+    noteTh: 'พลังงานไฟฟ้าไหลเข้าลวดและสายโคแอกเชียลผ่านเวกเตอร์พอยน์ติง $\\vec{S}$',
+  },
+  {
+    nameTh: 'ความจุความร้อนโพลีโทรปิก & คลอเซียส–คลาเปย์รอง (Blundell)',
+    category: 'Camp 2 / TPhO',
+    latex: 'C_n = C_V + \\frac{R}{1 - n}, \\qquad \\frac{dP}{dT} = \\frac{L}{T(V_2 - V_1)}',
+    noteTh: 'โซน $1 < n < \\gamma$ ให้ $C_n < 0$; ไออุดมคติให้ $\\ln(P/P_0) = -\\frac{L}{R}(\\frac{1}{T} - \\frac{1}{T_0})$',
+  },
+  {
+    nameTh: 'ฟลักซ์ Effusion & อะเดียแบติกแก๊สโฟตอน (Blundell Ch. 7 & 23)',
+    category: 'Camp 2 / TPhO',
+    latex: '\\Phi = \\frac{1}{4}n\\bar{v}, \\; \\langle E_k \\rangle_{\\text{eff}} = 2k_BT, \\qquad u = aT^4 \\implies VT^3 = \\text{const}',
+    noteTh: 'โมเลกุลหนีออกทางรูเข็มพาพลังงานเฉลี่ย $2k_BT$ ทำให้แก๊สในกล่องฉนวนเย็นตัวลงแบบ $T \\propto N^{1/3}$',
+  },
+  {
+    nameTh: 'เกรตติงเลี้ยวเบน กำลังแยกชัด & เกณฑ์เรย์ลีห์ (Wave Optics)',
+    category: 'Camp 2 / TPhO',
+    latex: 'I = I_{\\max}\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2\\left(\\frac{\\sin N\\alpha}{N\\sin\\alpha}\\right)^2, \\quad R = \\frac{\\lambda}{\\Delta\\lambda} = mN, \\quad \\theta_R = 1.22\\frac{\\lambda}{D}',
+    noteTh: 'Missing Orders เกิดที่ $m = \\pm(d/a)p$; วงแหวนนิวตันมีรัศมี $r_m = \\sqrt{m\\lambda R/n_f}$',
+  },
+  {
+    nameTh: 'โฟร์เวกเตอร์พลังงาน–โมเมนตัม & คอมป์ตัน (Morin Ch. 12–13)',
+    category: 'Camp 2 / TPhO',
+    latex: 'P^2 = \\left(\\frac{E}{c}\\right)^2 - p^2 = m^2c^2, \\qquad \\Delta\\lambda = \\frac{h}{m_ec}(1 - \\cos\\theta)',
+    noteTh: 'พลังงานขีดเริ่มกรอบ Lab: $E_{A,\\text{th}} = \\frac{M_{\\text{tot}}^2 - m_A^2 - m_B^2}{2m_B}c^2$; ดอปเพลอร์กระจก $f_r = f_0\\frac{1+\\beta}{1-\\beta}$',
+  },
+  {
+    nameTh: 'อะตอมบอร์มวลลดทอน ไฮเซนแบร์ก & บ่อศักย์ 1D (Quantum)',
+    category: 'Camp 2 / TPhO',
+    latex: 'E_n = -\\frac{Z^2}{n^2}\\left(\\frac{\\mu}{m_e}\\right)13.6\\,\\text{eV}, \\qquad \\Delta x\\Delta p \\ge \\frac{\\hbar}{2}, \\qquad E_n^{\\text{well}} = \\frac{n^2h^2}{8mL^2}',
+    noteTh: 'โพซิโทรเนียม ($\\mu = m_e/2$) มีพลังงานสถานะพื้น $-6.8\\,\\text{eV}$ และรัศมี $2a_0$',
+  },
+  {
+    nameTh: 'ถดถอยเชิงเส้น & ความคลาดเคลื่อนความชัน (TPhO Experimental Lab)',
+    category: 'Camp 2 / TPhO',
+    latex: '\\sigma_m = \\frac{s_y}{\\sqrt{\\sum(x_i - \\bar{x})^2}}, \\qquad \\sigma_f = \\sqrt{\\left(\\frac{\\partial f}{\\partial x}\\sigma_x\\right)^2 + \\left(\\frac{\\partial f}{\\partial y}\\sigma_y\\right)^2}',
+    noteTh: 'ปัด $\\sigma_f$ เหลือ 1 เลขนัยสำคัญ (หรือ 2 ตัวถ้าขึ้นด้วย 1–2) แล้วปัดค่ากลางให้ตำแหน่งทศนิยมตรงกันเป๊ะ',
+  },
 ];
 
 export const FormulaSheetModal: React.FC<FormulaSheetModalProps> = ({ isOpen, onClose }) => {
@@ -302,6 +375,7 @@ export const FormulaSheetModal: React.FC<FormulaSheetModalProps> = ({ isOpen, on
 
   const categories = [
     'All',
+    'Camp 2 / TPhO',
     'Fluids & Thermo',
     'Electricity & Magnetism',
     'Geometric Optics',

@@ -23,6 +23,7 @@ import { CombinedOpticsLab } from './CombinedOpticsLab';
 import { SoundDopplerLab } from './SoundDopplerLab';
 import { Camp2PhysicsLabs, Camp2LabKind } from './Camp2PhysicsLabs';
 import { Track2AdvancedLabs, Track2LabKind } from './Track2AdvancedLabs';
+import { TphoAdvancedLabs, TphoLabKind } from './TphoAdvancedLabs';
 import { Sliders } from 'lucide-react';
 
 interface ConceptBridgeLabProps {
@@ -103,6 +104,16 @@ const ConceptBridgeLabInner: React.FC<ConceptBridgeLabProps> = ({ labId }) => {
   }
   if (labId === 'pulley-capstan' || labId === 'coriolis-disk' || labId === 'coupled-oscillators') {
     return <Track2AdvancedLabs labId={labId as Track2LabKind} />;
+  }
+  if (
+    labId === 'tpho-lagrangian-lab' ||
+    labId === 'tpho-image-charge-lab' ||
+    labId === 'tpho-polytropic-pv-lab' ||
+    labId === 'tpho-diffraction-lab' ||
+    labId === 'tpho-relativity-lab' ||
+    labId === 'tpho-linear-regression-lab'
+  ) {
+    return <TphoAdvancedLabs labId={labId as TphoLabKind} />;
   }
 
   const preCampLabs: PreCampLabId[] = [

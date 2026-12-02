@@ -23,6 +23,7 @@ import {
   Search,
   Sparkles,
   Sun,
+  Trophy,
   Waves,
   X,
   Zap,
@@ -42,6 +43,7 @@ const DOMAIN_ICONS: Record<LabDomain, React.ReactNode> = {
   optics: <Sun className="w-4 h-4 text-purple-600 dark:text-purple-400" />,
   'waves-sound': <Waves className="w-4 h-4 text-sky-600 dark:text-sky-400" />,
   'olympiad-calculus': <GraduationCap className="w-4 h-4 text-stone-700 dark:text-stone-300" />,
+  'camp2-tpho': <Trophy className="w-4 h-4 text-rose-600 dark:text-rose-400" />,
 };
 
 export const PhysicsLabHub: React.FC<PhysicsLabHubProps> = ({
@@ -70,7 +72,7 @@ export const PhysicsLabHub: React.FC<PhysicsLabHubProps> = ({
       idxInDomain >= 0 && idxInDomain < domainLabs.length - 1
         ? domainLabs[idxInDomain + 1]
         : null;
-    const isCamp2 = activeItem.relatedLesson?.track === 'camp-1-2';
+    const labTrack = activeItem.relatedLesson?.track;
 
     return (
       <div className="max-w-4xl mx-auto space-y-4 sm:space-y-5 animate-in fade-in duration-150 font-serif">
@@ -116,7 +118,11 @@ export const PhysicsLabHub: React.FC<PhysicsLabHubProps> = ({
               </span>
             </span>
             <span className="px-2 py-0.5 rounded-full border border-[var(--hairline-border)] bg-[var(--surface-muted)] text-[var(--ink-secondary)] font-semibold">
-              {isCamp2 ? 'ค่าย 1 → ค่าย 2' : 'เตรียมสอบเข้าค่าย 1'}
+              {labTrack === 'camp-2-tpho'
+                ? 'ค่าย 2 → TPhO'
+                : labTrack === 'camp-1-2'
+                  ? 'ค่าย 1 → ค่าย 2'
+                  : 'เตรียมสอบเข้าค่าย 1'}
             </span>
           </div>
 
@@ -211,6 +217,7 @@ export const PhysicsLabHub: React.FC<PhysicsLabHubProps> = ({
       optics: 0,
       'waves-sound': 0,
       'olympiad-calculus': 0,
+      'camp2-tpho': 0,
     }
   );
 
@@ -344,7 +351,7 @@ export const PhysicsLabHub: React.FC<PhysicsLabHubProps> = ({
               {/* Clean Lab Cards Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {labs.map((lab) => {
-                  const isCamp2 = lab.relatedLesson?.track === 'camp-1-2';
+                  const labTrack = lab.relatedLesson?.track;
                   return (
                     <button
                       key={lab.id}
@@ -356,12 +363,18 @@ export const PhysicsLabHub: React.FC<PhysicsLabHubProps> = ({
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={`px-2 py-0.5 rounded-full font-mono text-[10px] font-semibold border ${
-                              isCamp2
-                                ? 'bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 border-amber-300/70 dark:border-amber-800'
-                                : 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border-emerald-300/70 dark:border-emerald-800'
+                              labTrack === 'camp-2-tpho'
+                                ? 'bg-rose-50 dark:bg-rose-950/30 text-rose-800 dark:text-rose-300 border-rose-300/70 dark:border-rose-800'
+                                : labTrack === 'camp-1-2'
+                                  ? 'bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 border-amber-300/70 dark:border-amber-800'
+                                  : 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 border-emerald-300/70 dark:border-emerald-800'
                             }`}
                           >
-                            {isCamp2 ? 'ค่าย 1–2' : 'สอบเข้าค่าย 1'}
+                            {labTrack === 'camp-2-tpho'
+                              ? 'ค่าย 2 → TPhO'
+                              : labTrack === 'camp-1-2'
+                                ? 'ค่าย 1–2'
+                                : 'สอบเข้าค่าย 1'}
                           </span>
                           <span className="text-[11px] font-mono font-semibold text-sky-700 dark:text-sky-400 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                             <span>เปิดแล็บ</span>

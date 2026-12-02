@@ -101,7 +101,11 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-stone-500 uppercase tracking-wider">
             <span>
               CHAPTER {topic.titleTh.split('.')[0].trim().padStart(2, '0')} •{' '}
-              {topic.track === 'pre-camp-1' ? 'PRE-CAMP 1 ENTRANCE' : 'CAMP 1–2 CALCULUS'}
+              {topic.track === 'pre-camp-1'
+                ? 'PRE-CAMP 1 ENTRANCE'
+                : topic.track === 'camp-1-2'
+                  ? 'CAMP 1–2 CALCULUS'
+                  : 'CAMP 2 → TPhO NATIONAL'}
             </span>
             <span>•</span>
             <span>EST. READ {lesson.readTimeMinutes} MIN</span>

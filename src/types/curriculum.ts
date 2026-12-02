@@ -1,6 +1,6 @@
 // src/types/curriculum.ts
 
-export type CurriculumTrack = 'pre-camp-1' | 'camp-1-2';
+export type CurriculumTrack = 'pre-camp-1' | 'camp-1-2' | 'camp-2-tpho';
 
 export type TopicId =
   | 'pre-mechanics'
@@ -15,9 +15,20 @@ export type TopicId =
   | 'work-energy-potentials'
   | 'rotation-dynamics'
   | 'non-inertial-central-force'
-  | 'shm-differential-eq';
+  | 'shm-differential-eq'
+  | 'tpho-analytical-mechanics'
+  | 'tpho-electromagnetism'
+  | 'tpho-thermodynamics-statmech'
+  | 'tpho-wave-optics'
+  | 'tpho-relativity-quantum'
+  | 'tpho-experimental-exam-craft';
 
-export type DifficultyLevel = 'PreCamp1_Entrance' | 'Camp1_Foundation' | 'Camp1_Advanced' | 'Camp2_Core';
+export type DifficultyLevel =
+  | 'PreCamp1_Entrance'
+  | 'Camp1_Foundation'
+  | 'Camp1_Advanced'
+  | 'Camp2_Core'
+  | 'TPhO_National';
 
 export interface PhysicalAssumption {
   id: string;

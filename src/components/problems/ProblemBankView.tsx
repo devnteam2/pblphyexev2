@@ -13,6 +13,7 @@ const TRACK_FILTERS: { id: 'all' | CurriculumTrack; label: string }[] = [
   { id: 'all', label: 'ทุกหลักสูตร (All Tracks)' },
   { id: 'pre-camp-1', label: 'สอบเข้าค่าย 1 (Pre-Camp 1)' },
   { id: 'camp-1-2', label: 'เตรียมค่าย 1 → 2 (Calculus / K&K)' },
+  { id: 'camp-2-tpho', label: 'ค่าย 2 → TPhO ระดับชาติ (Morin / Griffiths / Blundell)' },
 ];
 
 const DIFFICULTY_FILTERS: { id: 'all' | DifficultyLevel; label: string }[] = [
@@ -21,6 +22,7 @@ const DIFFICULTY_FILTERS: { id: 'all' | DifficultyLevel; label: string }[] = [
   { id: 'Camp1_Foundation', label: 'Camp 1 Foundation' },
   { id: 'Camp1_Advanced', label: 'Camp 1 Advanced' },
   { id: 'Camp2_Core', label: 'Camp 2 Core' },
+  { id: 'TPhO_National', label: 'TPhO National' },
 ];
 
 export const ProblemBankView: React.FC = () => {
@@ -64,10 +66,10 @@ export const ProblemBankView: React.FC = () => {
             § PROBLEM REPOSITORY
           </span>
           <h2 className="text-lg md:text-xl font-bold text-[var(--ink-primary)]">
-            คลังข้อสอบ สอวน. ฟิสิกส์ (สอบเข้าค่าย 1 &amp; ค่าย 1–2)
+            คลังข้อสอบ สอวน. ฟิสิกส์ &amp; TPhO (เข้าค่าย 1 • ค่าย 1–2 • TPhO ระดับชาติ)
           </h2>
           <p className="text-xs md:text-sm text-[var(--ink-secondary)]">
-            โจทย์คัดสรรพร้อมคำใบ้ 3 ระดับ (Scaffolded Hints) ตั้งแต่ข้อสอบคัดเลือกเข้าค่าย 1 จนถึงกลศาสตร์แคลคูลัส
+            โจทย์คัดสรรพร้อมคำใบ้ 3 ระดับ (Scaffolded Hints) ตั้งแต่ข้อสอบคัดเลือกเข้าค่าย 1 กลศาสตร์ K&amp;K จนถึงระดับค่าย 2 &amp; TPhO (Morin, Griffiths, Blundell, Tonsonphysics)
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
@@ -87,7 +89,7 @@ export const ProblemBankView: React.FC = () => {
           <Search className="w-4 h-4 absolute left-3 top-2.5 text-[var(--ink-tertiary)]" />
           <input
             type="text"
-            placeholder="ค้นหาข้อสอบตามรหัส, ชื่อเรื่อง หรือคีย์เวิร์ด เช่น PRE-C1, Bernoulli, บริวสเตอร์, จรวด, ลิ่ม..."
+            placeholder="ค้นหาข้อสอบตามรหัส, ชื่อเรื่อง หรือคีย์เวิร์ด เช่น TPhO, Morin, Griffiths, ประจุภาพ, โพลีโทรปิก, คอมป์ตัน..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full bg-[var(--surface-muted)] border border-[var(--hairline-border)] rounded pl-9 pr-4 py-1.5 text-xs md:text-sm text-[var(--ink-primary)] placeholder-[var(--ink-tertiary)] focus:outline-none focus:border-stone-500 font-serif"
@@ -145,7 +147,11 @@ export const ProblemBankView: React.FC = () => {
                     : 'bg-[var(--surface-muted)] text-[var(--ink-secondary)] border-[var(--hairline-border)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                {top.track === 'pre-camp-1' ? `เข้าค่าย ${chapterShort}` : `ค่าย 1–2 ${chapterShort}`}
+                {top.track === 'pre-camp-1'
+                  ? `เข้าค่าย ${chapterShort}`
+                  : top.track === 'camp-1-2'
+                    ? `ค่าย 1–2 ${chapterShort}`
+                    : `TPhO ${chapterShort}`}
               </button>
             );
           })}
